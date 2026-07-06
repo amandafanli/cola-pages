@@ -997,37 +997,53 @@
         margin-bottom: 16px;
       }
 
-      .screen[data-screen="1"] .section-title {
+      .screen[data-screen="1"] .section-title,
+      .screen[data-screen="6"] .section-title,
+      .screen[data-screen="7"] .section-title {
         margin: 6px 0 8px;
         font-size: 19px;
       }
 
-      .screen[data-screen="1"] .form-stack {
+      .screen[data-screen="1"] .form-stack,
+      .screen[data-screen="6"] .form-stack,
+      .screen[data-screen="7"] .form-stack {
         gap: 8px;
       }
 
-      .screen[data-screen="1"] .form-card {
+      .screen[data-screen="1"] .form-card,
+      .screen[data-screen="6"] .form-card,
+      .screen[data-screen="7"] .form-card {
         min-height: 62px;
         padding: 9px 12px;
       }
 
       .screen[data-screen="1"] .choice-grid,
-      .screen[data-screen="1"] .mode-grid {
+      .screen[data-screen="1"] .mode-grid,
+      .screen[data-screen="6"] .choice-grid,
+      .screen[data-screen="6"] .mode-grid,
+      .screen[data-screen="7"] .choice-grid,
+      .screen[data-screen="7"] .mode-grid {
         gap: 8px;
       }
 
-      .screen[data-screen="1"] .choice {
+      .screen[data-screen="1"] .choice,
+      .screen[data-screen="6"] .choice,
+      .screen[data-screen="7"] .choice {
         min-height: 64px;
         padding: 9px 10px;
       }
 
-      .screen[data-screen="1"] .icon {
+      .screen[data-screen="1"] .icon,
+      .screen[data-screen="6"] .icon,
+      .screen[data-screen="7"] .icon {
         width: 30px;
         height: 30px;
         font-size: 15px;
       }
 
-      .screen[data-screen="1"] .primary {
+      .screen[data-screen="1"] .primary,
+      .screen[data-screen="6"] .primary,
+      .screen[data-screen="7"] .primary {
         min-height: 56px;
       }
 
@@ -1178,6 +1194,108 @@
 
       .episode-copy p {
         margin-top: 12px;
+      }
+
+      .story-script {
+        margin: 0 0 14px;
+        padding: 15px 15px 13px;
+        border: 1px solid rgba(180, 90, 63, 0.22);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(255, 246, 241, 0.42)),
+          rgba(255, 253, 249, 0.74);
+        box-shadow: 0 14px 30px rgba(92, 69, 61, 0.08);
+      }
+
+      .story-script-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 11px;
+        color: var(--copper);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .story-script-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(180, 90, 63, 0.22), transparent);
+      }
+
+      .story-script p {
+        margin: 0 0 9px;
+        color: #3d302c;
+        font-size: 14px;
+        line-height: 1.9;
+        letter-spacing: 0.05em;
+      }
+
+      .story-script p:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .continue-comic {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 16px;
+        padding: 14px;
+        border: 1px solid rgba(180, 90, 63, 0.24);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 241, 233, 0.5)),
+          rgba(255, 252, 248, 0.78);
+        box-shadow: 0 14px 28px rgba(180, 90, 63, 0.1);
+      }
+
+      .continue-comic strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 17px;
+        letter-spacing: 0.08em;
+      }
+
+      .continue-comic span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.55;
+        letter-spacing: 0.05em;
+      }
+
+      .continue-comic .paid-preview {
+        margin: 0;
+      }
+
+      .story-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        padding-top: 11px;
+        border-top: 1px solid rgba(82, 60, 52, 0.08);
+      }
+
+      .story-meta span {
+        border: 1px solid rgba(180, 90, 63, 0.18);
+        border-radius: 999px;
+        padding: 5px 8px;
+        color: #8d4d3c;
+        background: rgba(255, 240, 234, 0.62);
+        font-size: 11px;
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+      }
+
+      .episode-stack-title {
+        margin: 10px 0 8px;
+        color: var(--soft-ink);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
       }
 
       .episode-stack {
@@ -1358,6 +1476,60 @@
       .episode-actions {
         display: grid;
         gap: 10px;
+      }
+
+      .result-confirm,
+      .paid-preview {
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 250, 245, 0.34)),
+          rgba(255, 253, 249, 0.66);
+      }
+
+      .result-confirm {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 14px;
+      }
+
+      .result-confirm strong,
+      .paid-preview strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+
+      .result-confirm span,
+      .paid-preview span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.55;
+        letter-spacing: 0.05em;
+      }
+
+      .result-actions {
+        display: grid;
+        gap: 9px;
+        margin-top: 2px;
+      }
+
+      .paid-preview {
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        gap: 12px;
+        align-items: center;
+        margin: 12px 0;
+        padding: 12px;
+      }
+
+      .paid-preview .icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
       }
 
       .share-strip {
@@ -1586,12 +1758,12 @@
       }
 
       .share-card-preview strong {
-        max-width: 190px;
-        margin-top: 72px;
+        max-width: 238px;
+        margin-top: 64px;
         font-family: Georgia, "Songti SC", serif;
-        font-size: 28px;
+        font-size: 26px;
         font-weight: 500;
-        line-height: 1.25;
+        line-height: 1.28;
         letter-spacing: 0.06em;
       }
 
@@ -2001,38 +2173,77 @@
               <button class="primary" type="button" data-go="1">✦ 连接另一个我</button>
 
               <div class="option-grid">
-                <div class="option"><div class="icon">♙</div><div><strong>角色创建</strong><span>亲手捏出另一个我</span></div></div>
-                <div class="option"><div class="icon">◇</div><div><strong>人生分岔</strong><span>如果当初换一个选择</span></div></div>
-                <div class="option wide"><div class="icon">↺</div><div><strong>真实资料导入</strong><span>基于你的人生记录、关系和遗憾生成</span></div></div>
+                <button class="option" type="button" data-go="6"><div class="icon">♙</div><div><strong>如果不是我</strong><span>快速体验一个人设</span></div></button>
+                <button class="option" type="button" data-go="1"><div class="icon">◇</div><div><strong>如果当初</strong><span>从遗憾开始</span></div></button>
+                <button class="option wide" type="button" data-go="7"><div class="icon">↺</div><div><strong>如果继续</strong><span>更像真实的我</span></div></button>
               </div>
 
-              <div class="bottom-note">每天自动更新一集，有悬念，有分岔，也有改命的机会。</div>
+              <div class="bottom-note">不知道怎么选？想快就选如果当初，想更像自己就选如果继续。</div>
+            </section>
+
+            <section class="screen" data-screen="6">
+              <div class="phone-head">
+                <button class="back" type="button" data-go="0">‹</button>
+                <div class="phone-title"><strong>如果不是我</strong></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="entry-copy" style="margin: 24px 0 18px;">
+                <h2>亲手捏出另一个我</h2>
+                <p>适合想马上体验一个人设的人。选出性格、野心、遗憾和关键词，系统会让这个人设开始过另一条人生。</p>
+              </div>
+
+              <div class="section-title"><span class="section-number">1</span>性格底色</div>
+              <div class="choice-grid">
+                <button class="choice selected" type="button" data-choice="rolePersonality" data-value="冷静克制"><div class="icon">◐</div><div><strong>冷静克制</strong><span>把情绪藏得很深</span></div></button>
+                <button class="choice" type="button" data-choice="rolePersonality" data-value="热烈冲动"><div class="icon">✦</div><div><strong>热烈冲动</strong><span>先行动再解释</span></div></button>
+                <button class="choice" type="button" data-choice="rolePersonality" data-value="敏感清醒"><div class="icon">◇</div><div><strong>敏感清醒</strong><span>看得太明白</span></div></button>
+                <button class="choice" type="button" data-choice="rolePersonality" data-value="自由叛逆"><div class="icon">↗</div><div><strong>自由叛逆</strong><span>不想按剧本活</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">2</span>野心和遗憾</div>
+              <div class="choice-grid">
+                <button class="choice selected" type="button" data-choice="roleAmbition" data-value="想做成一件大事"><div class="icon">▣</div><div><strong>做成大事</strong><span>想被看见一次</span></div></button>
+                <button class="choice" type="button" data-choice="roleAmbition" data-value="想逃离熟悉生活"><div class="icon">▥</div><div><strong>逃离熟悉</strong><span>离开原来的轨道</span></div></button>
+                <button class="choice selected" type="button" data-choice="roleRegret" data-value="没说出口的话"><div class="icon">♙</div><div><strong>没说出口</strong><span>那句话一直留着</span></div></button>
+                <button class="choice" type="button" data-choice="roleRegret" data-value="没走出去的那年"><div class="icon">◷</div><div><strong>没走出去</strong><span>那年留在原地</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">3</span>人生关键词</div>
+              <div class="choice-grid">
+                <button class="choice selected" type="button" data-choice="roleKeyword" data-value="重启"><div class="icon">↺</div><div><strong>重启</strong><span>从某一天重新开始</span></div></button>
+                <button class="choice" type="button" data-choice="roleKeyword" data-value="野心"><div class="icon">✧</div><div><strong>野心</strong><span>终于承认想赢</span></div></button>
+                <button class="choice" type="button" data-choice="roleKeyword" data-value="告别"><div class="icon">⌖</div><div><strong>告别</strong><span>把旧关系说清楚</span></div></button>
+                <button class="choice" type="button" data-choice="roleKeyword" data-value="远走"><div class="icon">↗</div><div><strong>远走</strong><span>去一个没人认识你的地方</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">4</span>年龄阶段</div>
+              <div class="choice-grid">
+                <button class="choice" type="button" data-choice="roleAge" data-value="18-24 岁"><div class="icon">18</div><div><strong>18-24 岁</strong><span>第一次离开原来的路</span></div></button>
+                <button class="choice selected" type="button" data-choice="roleAge" data-value="25-30 岁"><div class="icon">25</div><div><strong>25-30 岁</strong><span>最容易偏移的阶段</span></div></button>
+                <button class="choice" type="button" data-choice="roleAge" data-value="31-38 岁"><div class="icon">31</div><div><strong>31-38 岁</strong><span>开始重新定义自己</span></div></button>
+                <button class="choice" type="button" data-choice="roleAge" data-value="未来的我"><div class="icon">∞</div><div><strong>未来的我</strong><span>先看更远的可能</span></div></button>
+              </div>
+
+              <div class="branch-summary"><span>♙</span><span id="rolePreview">将生成：冷静克制 · 想做成一件大事 · 没说出口的话 · 重启 · 25-30 岁</span></div>
+
+              <button class="primary" type="button" data-start-generation data-generation-mode="role">✦ 生成这个另一个我</button>
+              <div class="bottom-note">不用填写真实资料，先让一个人设替你走进另一条人生。</div>
             </section>
 
             <section class="screen" data-screen="1">
               <div class="phone-head">
                 <button class="back" type="button" data-go="0">‹</button>
-                <div class="phone-title"><strong>分岔校准 1/3</strong></div>
+                <div class="phone-title"><strong>写下那个没走过的选择</strong></div>
                 <div class="lens"></div>
               </div>
 
-              <div class="calibration-head">
-                <div class="progress"><span class="dot active">1</span><span class="dot">2</span><span class="dot">3</span></div>
+              <div class="entry-copy" style="margin: 28px 0 18px;">
+                <h2>如果那天，你选了另一边</h2>
+                <p>不用填资料，只要写下一个没走过的选择，系统会从那里生成另一条人生。</p>
               </div>
 
-              <div class="section-title"><span class="section-number">1</span>你现在是谁？</div>
-              <div class="form-stack">
-                <label class="form-card field-card">
-                  <span class="field-label"><strong>昵称</strong><span>输入你的昵称</span></span>
-                  <input class="form-input" id="userName" type="text" value="小林" aria-label="昵称" />
-                </label>
-                <label class="form-card field-card">
-                  <span class="field-label"><strong>一句话描述现在的你</strong><span>此刻的你，正在经历什么？</span></span>
-                  <textarea class="form-textarea" id="userNow" aria-label="一句话描述现在的你">正在把生活过成稳定版本，但偶尔会想起那个没选的岔路。</textarea>
-                </label>
-              </div>
-
-              <div class="section-title"><span class="section-number">2</span>哪一个选择改变了你？</div>
+              <div class="section-title"><span class="section-number">1</span>选择一个分岔</div>
               <div class="choice-grid">
                 <button class="choice" type="button" data-choice="branch" data-value="没去的城市"><div class="icon">▥</div><div><strong>没去的城市</strong><span>如果当时去了那里</span></div></button>
                 <button class="choice selected" type="button" data-choice="branch" data-value="没有联系的人"><div class="icon">♙</div><div><strong>没有联系的人</strong><span>如果当时没错过 TA</span></div></button>
@@ -2040,37 +2251,72 @@
                 <button class="choice" type="button" data-choice="branch" data-value="更勇敢的我"><div class="icon">✧</div><div><strong>更勇敢的我</strong><span>如果当时选择了勇敢</span></div></button>
               </div>
 
+              <div class="section-title"><span class="section-number">2</span>写下那个选择</div>
               <div class="form-stack" style="margin-top: 10px;">
                 <label class="form-card field-card">
-                  <span class="field-label"><strong>自定义你的分岔点</strong><span>用文字描述那个关键选择</span></span>
+                  <span class="field-label"><strong>从哪一刻开始偏移？</strong><span>一句话就够，像给另一条人生写开头。</span></span>
                   <textarea class="form-textarea" id="branchText" aria-label="自定义你的分岔点">如果三年前，我发出了那条消息。</textarea>
                 </label>
               </div>
 
-              <div class="section-title"><span class="section-number">3</span>你想偷看哪种人生？</div>
-              <div class="mode-grid">
-                <button class="choice" type="button" data-choice="mode" data-value="随机偷看"><div class="icon">◇</div><div><strong>随机偷看</strong><span>系统为你随机连接</span></div></button>
-                <button class="choice selected" type="button" data-choice="mode" data-value="重开那一年"><div class="icon">◴</div><div><strong>重开那一年</strong><span>回到关键年份重启</span></div></button>
-                <button class="choice" type="button" data-choice="mode" data-value="亲手捏另一个我"><div class="icon">♧</div><div><strong>亲手捏另一个我</strong><span>调整参数创造人生</span></div></button>
-                <button class="choice" type="button" data-choice="mode" data-value="基于真实人生推演"><div class="icon">↺</div><div><strong>基于真实人生推演</strong><span>基于你的数据推演</span></div></button>
+              <div class="branch-summary"><span>⌖</span><span id="branchPreview">将从这里开始：没有联系的人 · 如果三年前，我发出了那条消息。</span></div>
+
+              <button class="primary" type="button" data-start-generation data-generation-mode="branch">✦ 生成我的平行人生</button>
+              <div class="bottom-note">下一步会直接连接另一个你，并生成今日第 1 集。</div>
+            </section>
+
+            <section class="screen" data-screen="7">
+              <div class="phone-head">
+                <button class="back" type="button" data-go="0">‹</button>
+                <div class="phone-title"><strong>如果继续</strong></div>
+                <div class="lens"></div>
               </div>
 
-              <div class="branch-summary"><span>⌖</span><span id="branchPreview">已选择：没有联系的人 · 重开那一年 · 如果三年前，我发出了那条消息。</span></div>
+              <div class="entry-copy" style="margin: 24px 0 18px;">
+                <h2>导入更像自己的线索</h2>
+                <p>适合想看到更贴近自己版本的人。这里用模拟填写代替真实上传，不会读取你的文件。</p>
+              </div>
 
-              <button class="primary" type="button" data-start-generation>✦ 开始校准</button>
-              <div class="bottom-note">回答几个问题，系统将为你连接另一条人生。</div>
+              <div class="section-title"><span class="section-number">1</span>人生记录</div>
+              <div class="form-stack" style="margin-top: 10px;">
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>最近几年最像转折的记录</strong><span>可以是城市、工作、关系或一次离开。</span></span>
+                  <textarea class="form-textarea" id="lifeRecordText" aria-label="模拟人生记录">这几年我换过城市，也删掉过一段重要关系。</textarea>
+                </label>
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>一个重要经历</strong><span>让另一个你从这里开始更贴近真实。</span></span>
+                  <textarea class="form-textarea" id="lifeEventText" aria-label="模拟重要经历">离开上一份工作后的第一个晚上，我突然不知道自己要去哪里。</textarea>
+                </label>
+              </div>
+
+              <div class="section-title"><span class="section-number">2</span>真实关系和遗憾</div>
+              <div class="form-stack" style="margin-top: 10px;">
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>一个真实关系</strong><span>写一个不方便忘记的人，或一段没说完的关系。</span></span>
+                  <textarea class="form-textarea" id="lifeRelationText" aria-label="模拟真实关系">那个一直没有认真告别的人。</textarea>
+                </label>
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>一个还在心里的遗憾</strong><span>不用完整解释，留一点空白给第 1 集。</span></span>
+                  <textarea class="form-textarea" id="lifeRegretText" aria-label="模拟遗憾">如果当时我继续留下来，也许后来不会变成这样。</textarea>
+                </label>
+              </div>
+
+              <div class="branch-summary"><span>↺</span><span id="importPreview">将模拟导入：人生记录 · 重要经历 · 真实关系 · 遗憾</span></div>
+
+              <button class="primary" type="button" data-start-generation data-generation-mode="import">✦ 生成更像我的平行人生</button>
+              <div class="bottom-note">Demo 仅使用页面文字模拟生成，不上传、不保存真实资料。</div>
             </section>
 
             <section class="screen" data-screen="2">
               <div class="phone-head">
-                <button class="back" type="button" data-go="1">‹</button>
+                <button class="back" type="button" data-go="1" id="signalBack">‹</button>
                 <div></div>
                 <div class="lens"></div>
               </div>
 
               <div class="entry-copy" style="margin-top: 42px;">
-                <h2>正在校准分岔点</h2>
-                <p id="signalCopy">正在为你建立一个属于自己的命运档案。</p>
+                <h2>正在连接另一个你</h2>
+                <p id="signalCopy">正在从你的选择里打开另一条人生线。</p>
               </div>
 
               <div class="radar-wrap">
@@ -2080,14 +2326,14 @@
                   <i class="radar-dot c dark"></i>
                   <i class="radar-dot d dark"></i>
                 </div>
-                <div class="signal-percent"><span class="percent-number" id="signalNumber">08</span><span class="percent-symbol">%</span><span class="signal-label" id="signalLabel">信号校准中...</span></div>
+                <div class="signal-percent"><span class="percent-number" id="signalNumber">08</span><span class="percent-symbol">%</span><span class="signal-label" id="signalLabel">正在写入第 1 集...</span></div>
               </div>
 
               <div class="signal-list">
-                <div class="signal-step" data-step="0"><div class="icon">⌖</div><div><strong>定位分岔点</strong><span>正在扫描宇宙坐标...</span></div><i class="ring"></i></div>
-                <div class="signal-step" data-step="1"><div class="icon">♙</div><div><strong>生成平行自我</strong><span>匹配最相似的自我...</span></div><i class="ring"></i></div>
-                <div class="signal-step" data-step="2"><div class="icon">◷</div><div><strong>写入今日事件</strong><span>同步最近的关键片段...</span></div><i class="ring"></i></div>
-                <div class="signal-step" data-step="3"><div class="icon">✧</div><div><strong>制作分享高光</strong><span>提炼今日的高光时刻...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="0"><div class="icon">⌖</div><div><strong id="signalStepOneTitle">读取那个没走过的选择</strong><span id="signalStepOneCopy">正在找到人生开始偏移的一刻...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="1"><div class="icon">♙</div><div><strong>生成另一个你</strong><span>匹配最相似的平行自我...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="2"><div class="icon">◷</div><div><strong>写入今日第 1 集</strong><span>同步今天最关键的剧情片段...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="3"><div class="icon">✧</div><div><strong>生成可分享高光</strong><span>提炼另一个你的今日悬念...</span></div><i class="ring"></i></div>
               </div>
 
               <div class="signal-foot" id="signalFoot">PL-08342 正在连接<br />这条人生与你相似 73%，但在三年前发生了偏移。</div>
@@ -2101,82 +2347,94 @@
               </div>
 
               <div class="episode-copy">
-                <h2>那条没发出的消息</h2>
-                <p>另一条人生里，你在今天收到了三年前那个人的消息。</p>
+                <h2 id="episodeTitle">那条没发出的消息</h2>
+                <p id="episodeSubtitle">另一条人生里，你在今天收到了三年前那个人的消息。</p>
               </div>
 
+              <article class="story-script" aria-label="第 1 集正文">
+                <div class="story-script-label">AI 已生成 · 第 1 集正文</div>
+                <div id="storyParagraphs">
+                  <p>23:17，手机屏幕亮了一下。</p>
+                  <p>我盯着那串备注，足足十几秒，没有点开。</p>
+                  <p>三年前，我亲手删掉了他所有的联系方式。后来换过手机、搬过两次家、甚至去了另一座城市生活。我以为，一个人只要足够忙，就能把另一个人遗忘。</p>
+                  <p>原来不能。</p>
+                  <p>她说：我结婚了</p>
+                  <p>可我还是想知道，如果那天你来了，我是不是就不会爱别人了。</p>
+                </div>
+                <div class="story-meta" id="storyMeta"><span>相似度 73%</span><span>偏移年份 2019</span><span>今日悬念已生成</span></div>
+              </article>
+
+              <section class="continue-comic" aria-label="继续生成漫剧">
+                <div><strong>继续生成漫剧</strong><span id="continueComicCopy">第 2 集将揭开：她为什么在结婚前夜给你发消息。</span></div>
+                <div class="paid-preview">
+                  <div class="icon">◷</div>
+                  <div><strong id="continuePreviewTitle">第 2 集 · 婚礼前夜的来电</strong><span id="continuePreviewMeta">模拟解锁 · 6 命运币</span></div>
+                </div>
+                <button class="primary" type="button" data-sheet="paid">继续生成漫剧</button>
+              </section>
+
+              <div class="episode-stack-title">分镜预览</div>
               <div class="episode-stack">
-                <div class="episode-row"><div class="panel-art message"></div><div class="episode-text"><strong>信号</strong><span>夜里 23:17，一条消息悄悄出现。</span></div></div>
-                <div class="episode-row"><div class="panel-art rose table"></div><div class="episode-text"><strong>分神</strong><span>你在犹豫，要不要点开它。</span></div></div>
-                <div class="episode-row"><div class="panel-art blue rain"></div><div class="episode-text"><strong>重逢</strong><span>那个人，在另一条线里出现了。</span></div></div>
-                <div class="episode-row"><div class="panel-art phone-hand"></div><div class="episode-text"><strong>悬念</strong><span>你点开了消息，故事才刚刚开始。</span></div></div>
+                <div class="episode-row"><div class="panel-art message"></div><div class="episode-text"><strong>23:17</strong><span>手机亮起，那个备注名重新出现。</span></div></div>
+                <div class="episode-row"><div class="panel-art rose table"></div><div class="episode-text"><strong>没敢点开</strong><span>你盯着屏幕十几秒，像盯着三年前。</span></div></div>
+                <div class="episode-row"><div class="panel-art blue rain"></div><div class="episode-text"><strong>她结婚了</strong><span>她说：我结婚了。</span></div></div>
+                <div class="episode-row"><div class="panel-art phone-hand"></div><div class="episode-text"><strong>如果那天你来了</strong><span>她还是想知道，自己会不会爱上别人。</span></div></div>
               </div>
 
-              <div class="cliff"><div class="compass"></div><div>屏幕亮起时，备注名竟然是三年前那个没有告别的人。</div></div>
+              <div class="cliff"><div class="compass"></div><div id="cliffText">她说她结婚了，可还是想知道，如果那天你来了。</div></div>
 
               <button class="share-strip" type="button" data-sheet="share">
                 <div class="share-thumb"></div>
-                <div><strong>生成分享卡</strong><span>我的另一个人生正在发生：PL-08342 · 相似度 73%</span></div>
+                <div><strong>生成分享卡</strong><span id="shareStripHighlight">今日高光：她说：我结婚了，可我还是想知道如果那天你来了</span></div>
               </button>
 
-              <div class="fate-grid">
-                <button class="fate-card" type="button" data-fate="重掷今日事件"><div class="icon">↻</div><strong>重掷</strong><span>今日事件</span></button>
-                <button class="fate-card" type="button" data-fate="拨动人生重心"><div class="icon">◌</div><strong>拨动</strong><span>人生重心</span></button>
-                <button class="fate-card" type="button" data-fate="校正另一个我"><div class="icon">✧</div><strong>校正</strong><span>另一个我</span></button>
-              </div>
-
-              <div class="episode-actions">
-                <button class="primary" type="button" data-go="5">✦ 查看平行自我档案</button>
-                <button class="secondary" type="button" data-sheet="rewrite">改写这一天</button>
-              </div>
-
-              <div class="timeline">
-                <strong class="archive-title">Season 01 · 偏移开始</strong>
-                <div class="timeline-row"><small>Day 01</small><strong>那条没发出的消息</strong></div>
-                <div class="timeline-row"><small>Day 02</small><strong>旧事开始回声</strong></div>
-                <div class="timeline-row"><small>Day 03</small><strong>老地方的第二把钥匙</strong></div>
-                <div class="timeline-row"><small>08:00</small><strong>明天更新</strong></div>
+              <div class="result-confirm">
+                <div><strong>这集已经生成好了</strong><span>你可以把它发布到广场，或者继续生成下一集。</span></div>
+                <div class="result-actions">
+                  <button class="primary" type="button" data-go="4" data-community-open="mine" data-toast="已发布到故事广场，开始获得追更和评论。">✦ 发布到广场</button>
+                  <button class="secondary" type="button" data-sheet="paid">继续生成漫剧</button>
+                </div>
               </div>
             </section>
 
             <section class="screen" data-screen="4">
               <div class="phone-head">
-                <div class="phone-title"><strong>Parallel Stories</strong><span>推荐连载 · 社区</span></div>
+                <div class="phone-title"><strong>Parallel Stories</strong><span>命运热榜 · 连载中</span></div>
                 <div class="lens"></div>
               </div>
 
               <div class="community-hero">
-                <h2>平行故事广场</h2>
-                <p>这里同时管理你的连载，也浏览别人的平行人生故事。</p>
+                <h2>命运广场</h2>
+                <p>你的另一条人生正在被围观，也可以去看看别人没走过的路。</p>
               </div>
 
               <div class="community-tabs" role="tablist" aria-label="故事分区">
-                <button class="community-tab active" type="button" role="tab" aria-selected="true" data-community-tab="mine">关于我</button>
-                <button class="community-tab" type="button" role="tab" aria-selected="false" data-community-tab="others">看看别人</button>
+                <button class="community-tab active" type="button" role="tab" aria-selected="true" data-community-tab="mine">我的命运</button>
+                <button class="community-tab" type="button" role="tab" aria-selected="false" data-community-tab="others">围观别人</button>
               </div>
 
               <div class="community-panel active" data-community-panel="mine">
-                <button class="primary" type="button" data-toast="已发布到故事广场，模拟热度开始增长。">✦ 发布我的平行人生连载</button>
+                <button class="primary" type="button" data-toast="已发布到故事广场，模拟热度开始增长。">✦ 发布我的命运连载</button>
 
                 <div class="community-list">
                   <button class="community-card" type="button" data-toast="已进入我的连载详情：那条没发出的消息。">
                     <div class="community-cover"></div>
                     <div class="community-body">
                       <strong>那条没发出的消息</strong>
-                      <span>我的连载 · 第 1 集已发布 · 明天 08:00 更新</span>
+                      <span>已发布 · 12 人正在追你的另一条线</span>
                       <div class="pill-row"><span class="pill">相似度 73%</span><span class="pill">偏移 2019</span><span class="pill">12 人在追</span></div>
                     </div>
                   </button>
                   <button class="community-card" type="button" data-toast="已打开数据面板：分享、评论、追更数据。">
                     <div class="community-body">
-                      <strong>我的故事数据</strong>
+                      <strong>谁在围观我</strong>
                       <span>查看互动、收藏、分享卡点击和未来付费转化。</span>
                       <div class="pill-row"><span class="pill">分享 18</span><span class="pill">评论 7</span><span class="pill">追更 12</span></div>
                     </div>
                   </button>
-                  <button class="community-card" type="button" data-toast="已打开草稿箱：朋友纠葛线还未发布。">
+                  <button class="community-card" type="button" data-toast="已打开未公开的纠葛：朋友纠葛线还未发布。">
                     <div class="community-body">
-                      <strong>草稿箱</strong>
+                      <strong>未公开的纠葛</strong>
                       <span>朋友区生成的命运纠葛可以先保存，再发布成下一条支线。</span>
                       <div class="pill-row"><span class="pill">朋友纠葛</span><span class="pill">未发布</span><span class="pill">可继续生成</span></div>
                     </div>
@@ -2186,24 +2444,24 @@
 
               <div class="community-panel" data-community-panel="others">
                 <div class="community-list">
-                  <button class="community-card" type="button" data-toast="已打开连载详情：她去了没有去成的城市。">
+                  <button class="community-card" type="button" data-toast="已打开连载详情：她去了那座没去成的城市。">
                     <div class="community-cover"></div>
                     <div class="community-body">
-                      <strong>她去了没有去成的城市</strong>
+                      <strong>她去了那座没去成的城市</strong>
                       <span>第 7 集 · 旧友在雨夜出现</span>
                       <div class="pill-row"><span class="pill">2.8w 在追</span><span class="pill">点赞 4.2k</span><span class="pill">可分享单集</span></div>
                     </div>
                   </button>
-                  <button class="community-card" type="button" data-toast="已收藏：如果我没有辞职。">
+                  <button class="community-card" type="button" data-toast="已收藏：如果那天我没有辞职。">
                     <div class="community-body">
-                      <strong>如果我没有辞职</strong>
+                      <strong>如果那天我没有辞职</strong>
                       <span>职场线 / 欲望线 / 第 3 集更新中</span>
                       <div class="pill-row"><span class="pill">热榜 #4</span><span class="pill">评论 368</span><span class="pill">收藏</span></div>
                     </div>
                   </button>
-                  <button class="community-card" type="button" data-toast="已加入追更：那个选择读博的我。">
+                  <button class="community-card" type="button" data-toast="已加入追更：那个选择读博的我，后来怎样了。">
                     <div class="community-body">
-                      <strong>那个选择读博的我</strong>
+                      <strong>那个选择读博的我，后来怎样了</strong>
                       <span>学术线 / 家庭线 / 第 5 集今晚更新</span>
                       <div class="pill-row"><span class="pill">同城热读</span><span class="pill">1.1w 在追</span><span class="pill">讨论 892</span></div>
                     </div>
@@ -2242,31 +2500,34 @@
             <div class="sheet" id="shareSheet" aria-hidden="true">
               <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="分享卡预览">
                 <div class="sheet-head">
-                  <div><strong>分享卡已生成</strong><span>晒出另一个自己、偏移年份、相似度和今日悬念。</span></div>
+                  <div><strong>分享卡已生成</strong><span>晒出今日悬念，让朋友点进你的另一条人生。</span></div>
                   <button class="sheet-close" type="button" data-close-sheet>×</button>
                 </div>
                 <div class="share-card-preview">
-                  <small>PARALLEL ME · PL-08342</small>
-                  <strong id="shareCardTitle">我的另一个人生正在发生</strong>
-                  <span id="shareCardMeta">相似度 73% · 偏移年份 2019 · 今日第 1 集</span>
+                  <small id="shareCardLabel">今日高光 · 第 1 集</small>
+                  <strong id="shareCardTitle">她说：我结婚了，可我还是想知道如果那天你来了</strong>
+                  <span id="shareCardMeta">相似度 73% · 偏移年份 2019 · 那条没发出的消息</span>
                 </div>
                 <div class="episode-actions" style="margin-top: 12px;">
                   <button class="primary" type="button" data-toast="分享卡已复制，可发到朋友圈、小红书或私聊。">复制分享卡文案</button>
-                  <button class="secondary" type="button" data-go="4" data-close-after>发布到故事广场</button>
+                  <button class="secondary" type="button" data-go="4" data-community-open="mine" data-close-after data-toast="已发布到故事广场，开始获得追更和评论。">发布到故事广场</button>
                 </div>
               </div>
             </div>
 
-            <div class="sheet" id="rewriteSheet" aria-hidden="true">
-              <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="改写这一天">
+            <div class="sheet" id="paidSheet" aria-hidden="true">
+              <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="继续生成漫剧">
                 <div class="sheet-head">
-                  <div><strong>改写这一天</strong><span>选择一次干预，系统会在下一集体现命运偏移。</span></div>
+                  <div><strong id="paidSheetTitle">继续生成漫剧</strong><span id="paidSheetDesc">解锁下一集漫剧，揭开她为什么在结婚前夜给你发消息。</span></div>
                   <button class="sheet-close" type="button" data-close-sheet>×</button>
                 </div>
-                <div class="rewrite-options">
-                  <button class="choice" type="button" data-rewrite="替另一个我回复那条消息"><div class="icon">✎</div><div><strong>替 TA 回复</strong><span>让另一条线里的你主动一次</span></div></button>
-                  <button class="choice" type="button" data-rewrite="让好友成为关键助攻"><div class="icon">♧</div><div><strong>叫朋友入场</strong><span>把现实朋友变成剧情变量</span></div></button>
-                  <button class="choice" type="button" data-rewrite="保留悬念到明天更新"><div class="icon">◷</div><div><strong>先不改命</strong><span>追更明天的自然发展</span></div></button>
+                <div class="paid-preview">
+                  <div class="icon">◷</div>
+                  <div><strong id="paidPreviewTitle">第 2 集 · 婚礼前夜的来电</strong><span id="paidPreviewMeta">模拟解锁 · 6 命运币</span></div>
+                </div>
+                <div class="episode-actions" style="margin-top: 12px;">
+                  <button class="primary" type="button" data-paid-generate>模拟支付并生成</button>
+                  <button class="secondary" type="button" data-close-sheet>先留在第 1 集</button>
                 </div>
               </div>
             </div>
@@ -2327,25 +2588,49 @@
         1: {
           navScreen: 0,
           number: "01",
-          title: "分岔校准页",
-          subtitle: "宇宙入口 · 二级流程",
-          description: "分岔校准不是一级模块，而是创建或重开一条平行人生时进入的信息收集仪式。",
-          vision: "平行 · 轨道<br />选择 · 分岔<br />校准 · 连接",
-          quote: '<span class="quote-mark">“</span><br />你无法回到过去，<br />但可以校准未来的另一个自己。<br /><span class="quote-mark">”</span>',
+          title: "如果当初",
+          subtitle: "宇宙入口 · 写下选择",
+          description: "这里只收集一个真正重要的开头：那个你没有走过的选择。之后，故事会从这里开始偏移。",
+          vision: "平行 · 轨道<br />选择 · 分岔<br />连接 · 生成",
+          quote: '<span class="quote-mark">“</span><br />你无法回到过去，<br />但可以看见另一条人生正在发生。<br /><span class="quote-mark">”</span>',
           system: "Orbital System",
           systemText: "分岔坐标系",
           systemClass: "orbital",
         },
+        6: {
+          navScreen: 0,
+          number: "01",
+          title: "如果不是我",
+          subtitle: "角色创建 · 立即人设",
+          description: "这里适合想马上体验一个人设的人。用户亲手捏出另一个我，再让这个角色开始生成第 1 集。",
+          vision: "性格 · 野心<br />遗憾 · 关键词<br />角色 · 生成",
+          quote: '<span class="quote-mark">“</span><br />如果不是现在的我，<br />那个我会先替我勇敢吗？<br /><span class="quote-mark">”</span>',
+          system: "Role Genesis",
+          systemText: "平行角色生成中",
+          systemClass: "orbital",
+        },
+        7: {
+          navScreen: 0,
+          number: "01",
+          title: "如果继续",
+          subtitle: "真实资料 · 模拟导入",
+          description: "这里适合想看到更贴近自己版本的人。Demo 用模拟填写读取人生记录、重要经历、关系和遗憾。",
+          vision: "记录 · 经历<br />关系 · 遗憾<br />贴近 · 生成",
+          quote: '<span class="quote-mark">“</span><br />如果那些真实经历继续生长，<br />另一条人生会把我带到哪里？<br /><span class="quote-mark">”</span>',
+          system: "Memory Import",
+          systemText: "真实线索模拟导入",
+          systemClass: "signal-mini",
+        },
         2: {
           navScreen: 0,
           number: "01",
-          title: "宇宙信号",
+          title: "连接中",
           subtitle: "宇宙入口 · 生成仪式",
-          description: "信号校准用于展示定位分岔点、生成平行自我、写入今日事件和制作分享卡的仪式感过程。",
-          vision: "连接 · 校准<br />同步 · 匹配<br />静谧 · 专注",
-          quote: '<span class="quote-mark">“</span><br />在静默中校准，<br />在片刻后相遇。<br /><span class="quote-mark">”</span>',
-          system: "Signal Calibration",
-          systemText: "信号校准",
+          description: "这一段是短暂的生成仪式，用来展示读取选择、生成另一个你、写入第 1 集和制作分享高光。",
+          vision: "连接 · 生成<br />同步 · 剧集<br />静谧 · 期待",
+          quote: '<span class="quote-mark">“</span><br />在片刻等待后，<br />你会遇见另一个自己。<br /><span class="quote-mark">”</span>',
+          system: "Parallel Life",
+          systemText: "平行人生生成中",
           systemClass: "signal-mini",
         },
         3: {
@@ -2364,8 +2649,8 @@
           navScreen: 4,
           number: "03",
           title: "社区",
-          subtitle: "平行故事广场",
-          description: "社区是传播和内容消费中心，用于发布连载、浏览推荐故事、点赞、收藏、评论和分享。",
+          subtitle: "命运广场",
+          description: "社区是传播和围观中心，用于发布你的另一条人生，也浏览别人没走过的命运线。",
           vision: "连载 · 围观<br />分享 · 互动<br />故事 · 传播",
           quote: '<span class="quote-mark">“</span><br />我们晒出的不是答案，<br />而是另一种可能。<br /><span class="quote-mark">”</span>',
           system: "Community Signal",
@@ -2390,33 +2675,197 @@
       const buttons = document.querySelectorAll("[data-screen-button]");
       const sideSystem = document.getElementById("sideSystem");
       const branchPreview = document.getElementById("branchPreview");
+      const rolePreview = document.getElementById("rolePreview");
+      const importPreview = document.getElementById("importPreview");
+      const signalBack = document.getElementById("signalBack");
       const signalNumber = document.getElementById("signalNumber");
       const signalLabel = document.getElementById("signalLabel");
       const signalCopy = document.getElementById("signalCopy");
       const signalFoot = document.getElementById("signalFoot");
+      const signalStepOneTitle = document.getElementById("signalStepOneTitle");
+      const signalStepOneCopy = document.getElementById("signalStepOneCopy");
       const toast = document.getElementById("toast");
       const toastText = document.getElementById("toastText");
+      const episodeTitle = document.getElementById("episodeTitle");
+      const episodeSubtitle = document.getElementById("episodeSubtitle");
       const shareCardTitle = document.getElementById("shareCardTitle");
       const shareCardMeta = document.getElementById("shareCardMeta");
+      const storyParagraphs = document.getElementById("storyParagraphs");
+      const storyMeta = document.getElementById("storyMeta");
+      const cliffText = document.getElementById("cliffText");
+      const shareStripHighlight = document.getElementById("shareStripHighlight");
+      const continueComicCopy = document.getElementById("continueComicCopy");
+      const continuePreviewTitle = document.getElementById("continuePreviewTitle");
+      const continuePreviewMeta = document.getElementById("continuePreviewMeta");
+      const paidSheetTitle = document.getElementById("paidSheetTitle");
+      const paidSheetDesc = document.getElementById("paidSheetDesc");
+      const paidPreviewTitle = document.getElementById("paidPreviewTitle");
+      const paidPreviewMeta = document.getElementById("paidPreviewMeta");
+      const branchShareHighlight = "她说：我结婚了，可我还是想知道如果那天你来了";
       const state = {
+        entryMode: "branch",
         branch: "没有联系的人",
-        mode: "重开那一年",
+        rolePersonality: "冷静克制",
+        roleAmbition: "想做成一件大事",
+        roleRegret: "没说出口的话",
+        roleKeyword: "重启",
+        roleAge: "25-30 岁",
       };
       let generationTimer;
       let toastTimer;
 
+      function getInputValue(id, fallback) {
+        const field = document.getElementById(id);
+        if (!field) return fallback;
+        const text = field.value.trim();
+        return text || fallback;
+      }
+
       function getBranchText() {
-        const text = document.getElementById("branchText").value.trim();
-        return text || "如果那一天我做了另一个选择。";
+        return getInputValue("branchText", "如果那一天我做了另一个选择。");
+      }
+
+      function getRoleSummary() {
+        return `${state.rolePersonality} · ${state.roleAmbition} · ${state.roleRegret} · ${state.roleKeyword} · ${state.roleAge}`;
+      }
+
+      function getImportSummary() {
+        const record = getInputValue("lifeRecordText", "这几年我换过城市，也删掉过一段重要关系。");
+        const event = getInputValue("lifeEventText", "离开上一份工作后的第一个晚上，我突然不知道自己要去哪里。");
+        const relation = getInputValue("lifeRelationText", "那个一直没有认真告别的人。");
+        const regret = getInputValue("lifeRegretText", "如果当时我继续留下来，也许后来不会变成这样。");
+        return { record, event, relation, regret };
+      }
+
+      function getGenerationContext(mode = state.entryMode) {
+        if (mode === "role") {
+          return {
+            inputScreen: 6,
+            signalCopy: `正在根据「${state.roleKeyword}」这个人设打开另一条人生线。`,
+            signalStepOneTitle: "读取你捏出的角色",
+            signalStepOneCopy: "正在整理性格、野心、遗憾和年龄阶段...",
+            loadingFoot: "PL-08342 正在连接<br />这个人设与你相似 68%，但更敢把欲望说出口。",
+            completeFoot: "PL-08342 已连接<br />角色第 1 集已生成，分享高光已同步。",
+            episodeTitle: "那个不是我的我",
+            episodeSubtitle: "另一条人生里，你亲手捏出的角色先替你做了一次决定。",
+            storyParagraphs: [
+              "07:40，另一个你在陌生城市醒来。",
+              `TA 的性格底色是「${state.rolePersonality}」，人生关键词写着「${state.roleKeyword}」。`,
+              `这个版本带着「${state.roleAmbition}」的野心，也藏着「${state.roleRegret}」的遗憾，所以第 1 集从 ${state.roleAge} 的一个清晨开始偏移。`,
+              "当 TA 推开那扇门时，手机里弹出一句：你终于不像以前的你了。",
+            ],
+            storyMeta: ["相似度 68%", "人设偏移", "今日悬念已生成"],
+            cliff: "那个不像我的我，先替我勇敢了一次。",
+            shareHighlight: "那个不像我的我，先替我勇敢了一次",
+            shareMeta: `相似度 68% · 人设偏移 · ${state.roleKeyword}`,
+            continueCopy: "第 2 集会继续写这个人设第一次真正越界的选择。",
+            nextTitle: "第 2 集 · 第一次越界",
+            nextMeta: "模拟解锁 · 6 命运币",
+            paidTitle: "继续生成漫剧",
+            paidDesc: "解锁下一集漫剧，看看这个不像你的你会把人生推向哪里。",
+            paidToast: "第 2 集已生成预览：第一次越界。",
+          };
+        }
+
+        if (mode === "import") {
+          const imported = getImportSummary();
+          return {
+            inputScreen: 7,
+            signalCopy: "正在根据你模拟导入的人生记录，打开更贴近自己的另一条线。",
+            signalStepOneTitle: "读取真实线索",
+            signalStepOneCopy: "正在整理人生记录、重要经历、真实关系和遗憾...",
+            loadingFoot: "PL-08342 正在连接<br />这条人生与你相似 86%，但从那个遗憾继续生长。",
+            completeFoot: "PL-08342 已连接<br />更贴近你的第 1 集已生成，分享高光已同步。",
+            episodeTitle: "那段继续生长的旧记录",
+            episodeSubtitle: "另一条人生里，你的真实经历没有停在原地，而是继续往前走。",
+            storyParagraphs: [
+              "22:08，系统从你的旧记录里读到一个反复出现的夜晚。",
+              `记录里写着：「${imported.record}」`,
+              `这条人生继续追踪「${imported.event}」，也把「${imported.relation}」重新带回了今天。`,
+              `悬念停在那句遗憾上：${imported.regret}`,
+            ],
+            storyMeta: ["相似度 86%", "真实线索模拟", "今日悬念已生成"],
+            cliff: "真实记录里藏着一条没有继续的人生。",
+            shareHighlight: "真实记录里藏着一条没有继续的人生",
+            shareMeta: "相似度 86% · 真实线索模拟 · 关系与遗憾",
+            continueCopy: "第 2 集会继续写那段真实关系被重新拨通后的反应。",
+            nextTitle: "第 2 集 · 旧关系回拨",
+            nextMeta: "模拟解锁 · 6 命运币",
+            paidTitle: "继续生成漫剧",
+            paidDesc: "解锁下一集漫剧，看看这段真实关系会把另一个你带回哪里。",
+            paidToast: "第 2 集已生成预览：旧关系回拨。",
+          };
+        }
+
+        const text = getBranchText();
+        return {
+          inputScreen: 1,
+          signalCopy: `正在根据「${text}」打开另一条人生线。`,
+          signalStepOneTitle: "读取那个没走过的选择",
+          signalStepOneCopy: "正在找到人生开始偏移的一刻...",
+          loadingFoot: "PL-08342 正在连接<br />这条人生与你相似 73%，但在三年前发生了偏移。",
+          completeFoot: "PL-08342 已连接<br />第 1 集已生成，分享高光已同步。",
+          episodeTitle: "那条没发出的消息",
+          episodeSubtitle: "另一条人生里，她结婚后的那通电话，把三年前的遗憾重新拨响。",
+          storyParagraphs: [
+            "23:17，手机屏幕亮了一下。",
+            "我盯着那串备注，足足十几秒，没有点开。",
+            "三年前，我亲手删掉了他所有的联系方式。后来换过手机、搬过两次家、甚至去了另一座城市生活。我以为，一个人只要足够忙，就能把另一个人遗忘。",
+            "原来不能。",
+            "她说：我结婚了",
+            "可我还是想知道，如果那天你来了，我是不是就不会爱别人了。",
+          ],
+          storyMeta: ["相似度 73%", "偏移年份 2019", "今日悬念已生成"],
+          cliff: "她说她结婚了，可还是想知道，如果那天你来了。",
+          shareHighlight: branchShareHighlight,
+          shareMeta: `相似度 73% · 偏移年份 2019 · ${state.branch}`,
+          continueCopy: "第 2 集将揭开：她为什么在结婚前夜给你发消息。",
+          nextTitle: "第 2 集 · 婚礼前夜的来电",
+          nextMeta: "模拟解锁 · 6 命运币",
+          paidTitle: "继续生成漫剧",
+          paidDesc: "解锁下一集漫剧，揭开她为什么在结婚前夜给你发消息。",
+          paidToast: "第 2 集已生成预览：婚礼前夜的来电。",
+        };
+      }
+
+      function renderStoryContext(context) {
+        episodeTitle.textContent = context.episodeTitle;
+        episodeSubtitle.textContent = context.episodeSubtitle;
+        storyParagraphs.replaceChildren(...context.storyParagraphs.map((item) => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = item;
+          return paragraph;
+        }));
+        storyMeta.replaceChildren(...context.storyMeta.map((item) => {
+          const span = document.createElement("span");
+          span.textContent = item;
+          return span;
+        }));
+        cliffText.textContent = context.cliff;
+        shareStripHighlight.textContent = `今日高光：${context.shareHighlight}`;
+        shareCardTitle.textContent = context.shareHighlight;
+        shareCardMeta.textContent = context.shareMeta;
+        continueComicCopy.textContent = context.continueCopy;
+        continuePreviewTitle.textContent = context.nextTitle;
+        continuePreviewMeta.textContent = context.nextMeta;
+        paidSheetTitle.textContent = context.paidTitle;
+        paidSheetDesc.textContent = context.paidDesc;
+        paidPreviewTitle.textContent = context.nextTitle;
+        paidPreviewMeta.textContent = context.nextMeta;
       }
 
       function updateBranchPreview() {
-        const name = document.getElementById("userName").value.trim() || "你";
         const text = getBranchText();
-        branchPreview.textContent = `已选择：${state.branch} · ${state.mode} · ${text}`;
-        signalCopy.textContent = `正在根据「${text}」为 ${name} 建立命运档案。`;
-        shareCardTitle.textContent = `${name} 的另一个人生正在发生`;
-        shareCardMeta.textContent = `相似度 73% · 偏移年份 2019 · ${state.branch}`;
+        branchPreview.textContent = `将从这里开始：${state.branch} · ${text}`;
+        rolePreview.textContent = `将生成：${getRoleSummary()}`;
+        importPreview.textContent = "将模拟导入：人生记录 · 重要经历 · 真实关系 · 遗憾";
+
+        const context = getGenerationContext();
+        signalCopy.textContent = context.signalCopy;
+        signalStepOneTitle.textContent = context.signalStepOneTitle;
+        signalStepOneCopy.textContent = context.signalStepOneCopy;
+        signalBack.dataset.go = String(context.inputScreen);
+        renderStoryContext(context);
       }
 
       function showToast(message) {
@@ -2439,6 +2888,17 @@
         closeSheets();
         sheet.classList.add("open");
         sheet.setAttribute("aria-hidden", "false");
+      }
+
+      function setCommunityPanel(target) {
+        document.querySelectorAll("[data-community-tab]").forEach((tab) => {
+          const isActive = tab.dataset.communityTab === target;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+        document.querySelectorAll("[data-community-panel]").forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.communityPanel === target);
+        });
       }
 
       function setScreen(index) {
@@ -2467,18 +2927,23 @@
         if (activeScreen) activeScreen.scrollTop = 0;
       }
 
-      function resetSignal() {
+      function resetSignal(context) {
         window.clearInterval(generationTimer);
         document.querySelector('[data-screen="2"]').classList.remove("ready");
         signalNumber.textContent = "08";
-        signalLabel.textContent = "信号校准中...";
-        signalFoot.innerHTML = "PL-08342 正在连接<br />这条人生与你相似 73%，但在三年前发生了偏移。";
+        signalLabel.textContent = "正在写入第 1 集...";
+        signalCopy.textContent = context.signalCopy;
+        signalStepOneTitle.textContent = context.signalStepOneTitle;
+        signalStepOneCopy.textContent = context.signalStepOneCopy;
+        signalFoot.innerHTML = context.loadingFoot;
         document.querySelectorAll(".signal-step .ring").forEach((ring) => ring.classList.remove("done"));
       }
 
-      function startGeneration() {
+      function startGeneration(mode = "branch") {
+        state.entryMode = mode || "branch";
         updateBranchPreview();
-        resetSignal();
+        const context = getGenerationContext();
+        resetSignal(context);
         setScreen(2);
         let percent = 8;
         generationTimer = window.setInterval(() => {
@@ -2491,7 +2956,7 @@
           if (percent >= 100) {
             window.clearInterval(generationTimer);
             signalLabel.textContent = "连接完成";
-            signalFoot.innerHTML = "PL-08342 已连接<br />第 1 集已生成，分享高光已同步。";
+            signalFoot.innerHTML = context.completeFoot;
             document.querySelector('[data-screen="2"]').classList.add("ready");
             showToast("平行人生已生成，可以观看第 1 集。");
           }
@@ -2505,12 +2970,13 @@
       document.querySelectorAll("[data-go]").forEach((button) => {
         button.addEventListener("click", () => {
           setScreen(Number(button.dataset.go));
+          if (button.dataset.communityOpen) setCommunityPanel(button.dataset.communityOpen);
           if (button.hasAttribute("data-close-after")) closeSheets();
         });
       });
 
       document.querySelectorAll("[data-start-generation]").forEach((button) => {
-        button.addEventListener("click", startGeneration);
+        button.addEventListener("click", () => startGeneration(button.dataset.generationMode || "branch"));
       });
 
       document.querySelectorAll("[data-choice]").forEach((button) => {
@@ -2523,7 +2989,7 @@
         });
       });
 
-      ["userName", "userNow", "branchText"].forEach((id) => {
+      ["branchText", "lifeRecordText", "lifeEventText", "lifeRelationText", "lifeRegretText"].forEach((id) => {
         document.getElementById(id).addEventListener("input", updateBranchPreview);
       });
 
@@ -2547,15 +3013,7 @@
 
       document.querySelectorAll("[data-community-tab]").forEach((button) => {
         button.addEventListener("click", () => {
-          const target = button.dataset.communityTab;
-          document.querySelectorAll("[data-community-tab]").forEach((tab) => {
-            const isActive = tab.dataset.communityTab === target;
-            tab.classList.toggle("active", isActive);
-            tab.setAttribute("aria-selected", String(isActive));
-          });
-          document.querySelectorAll("[data-community-panel]").forEach((panel) => {
-            panel.classList.toggle("active", panel.dataset.communityPanel === target);
-          });
+          setCommunityPanel(button.dataset.communityTab);
         });
       });
 
@@ -2567,10 +3025,11 @@
         });
       });
 
-      document.querySelectorAll("[data-rewrite]").forEach((button) => {
+      document.querySelectorAll("[data-paid-generate]").forEach((button) => {
         button.addEventListener("click", () => {
+          const context = getGenerationContext();
           closeSheets();
-          showToast(`${button.dataset.rewrite}，下一集会出现新的偏移。`);
+          showToast(context.paidToast);
         });
       });
 
