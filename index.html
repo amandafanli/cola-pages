@@ -1,0 +1,3039 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parallel Me · Destiny OS</title>
+    <style>
+      :root {
+        --paper: #fbf7f0;
+        --paper-deep: #efe2d8;
+        --ink: #211816;
+        --soft-ink: #75665f;
+        --muted: #9d9089;
+        --line: rgba(74, 58, 49, 0.14);
+        --line-strong: rgba(120, 72, 55, 0.24);
+        --copper: #b45a3f;
+        --copper-dark: #98452f;
+        --rose: #e9c5bf;
+        --blush: #f6e1d9;
+        --mauve: #c5afb2;
+        --mist: #aab7b8;
+        --sage: #b8beb0;
+        font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(233, 197, 191, 0.26), transparent 25%),
+          radial-gradient(circle at 82% 74%, rgba(184, 190, 176, 0.18), transparent 28%),
+          radial-gradient(circle at 76% 18%, rgba(255, 239, 228, 0.48), transparent 28%),
+          linear-gradient(135deg, #fffdf8 0%, #f3e8df 48%, #fffaf4 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.32;
+        background:
+          repeating-linear-gradient(92deg, rgba(34, 24, 19, 0.018) 0 1px, transparent 1px 12px),
+          repeating-linear-gradient(178deg, rgba(34, 24, 19, 0.014) 0 1px, transparent 1px 18px);
+        mix-blend-mode: multiply;
+      }
+
+      button {
+        border: 0;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid rgba(180, 90, 63, 0.45);
+        outline-offset: 3px;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .board {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(210px, 270px) minmax(370px, 480px) minmax(210px, 270px);
+        gap: clamp(30px, 5vw, 78px);
+        align-items: center;
+        width: min(1180px, calc(100vw - 56px));
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 34px 0 48px;
+      }
+
+      .side {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        min-height: 760px;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .brand-note,
+      .version-note,
+      .caption-block,
+      .texture-block,
+      .vision-block {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 2;
+        letter-spacing: 0.18em;
+      }
+
+      .brand-note strong,
+      .version-note strong,
+      .texture-block strong,
+      .vision-block strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+      }
+
+      .page-number {
+        margin: 42px 0 10px;
+        color: var(--copper);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 44px;
+        line-height: 1;
+      }
+
+      .rule {
+        position: relative;
+        width: 176px;
+        height: 1px;
+        margin: 0 0 18px;
+        background: var(--line);
+      }
+
+      .rule::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -3px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--copper);
+      }
+
+      .side h1 {
+        margin: 0;
+        font-family: Georgia, "Songti SC", "STSong", serif;
+        font-size: 36px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+      }
+
+      .side .subtitle {
+        margin: 12px 0 0;
+        color: var(--soft-ink);
+        font-size: 15px;
+        letter-spacing: 0.2em;
+      }
+
+      .caption-block {
+        max-width: 232px;
+        letter-spacing: 0.12em;
+      }
+
+      .orbital,
+      .signal-mini {
+        position: relative;
+        width: 164px;
+        height: 164px;
+        margin-top: 18px;
+        border-radius: 50%;
+        background:
+          repeating-radial-gradient(circle, transparent 0 20px, rgba(74, 58, 49, 0.08) 21px 22px),
+          radial-gradient(circle at center, rgba(180, 90, 63, 0.26), transparent 13%);
+      }
+
+      .orbital::before,
+      .orbital::after,
+      .signal-mini::before,
+      .signal-mini::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .orbital::before,
+      .signal-mini::before {
+        inset: 58px;
+        background: linear-gradient(135deg, #f1dcd4, #9a8d89 46%, #211816);
+        box-shadow: 0 0 0 1px rgba(50, 36, 28, 0.14);
+      }
+
+      .orbital::after,
+      .signal-mini::after {
+        right: 24px;
+        top: 42px;
+        width: 8px;
+        height: 8px;
+        background: var(--copper);
+      }
+
+      .signal-mini {
+        background:
+          repeating-radial-gradient(circle, transparent 0 18px, rgba(74, 58, 49, 0.075) 19px 20px),
+          linear-gradient(90deg, transparent 0 48%, rgba(180, 90, 63, 0.3) 49% 51%, transparent 52%),
+          radial-gradient(circle at center, rgba(180, 90, 63, 0.42), transparent 12%);
+      }
+
+      .paper-swatch {
+        width: 98px;
+        height: 98px;
+        margin-top: 14px;
+        border: 1px solid rgba(70, 54, 44, 0.12);
+        border-radius: 7px;
+        background:
+          radial-gradient(circle at 68% 25%, rgba(233, 197, 191, 0.22), transparent 26%),
+          repeating-linear-gradient(18deg, rgba(49, 35, 25, 0.025) 0 2px, transparent 2px 8px),
+          linear-gradient(135deg, #fbf4e9, #eaded2);
+      }
+
+      .accent-dot {
+        width: 24px;
+        height: 24px;
+        margin-top: 12px;
+        border-radius: 50%;
+        background: var(--copper);
+        box-shadow: 0 10px 22px rgba(180, 90, 63, 0.22);
+      }
+
+      .right-top {
+        text-align: right;
+      }
+
+      .compass {
+        position: relative;
+        width: 88px;
+        height: 88px;
+        margin: 76px 0 0 auto;
+        border: 1px solid rgba(70, 54, 44, 0.12);
+        border-radius: 50%;
+      }
+
+      .compass::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: -17px;
+        width: 1px;
+        height: 122px;
+        background: linear-gradient(transparent, rgba(180, 90, 63, 0.62), transparent);
+      }
+
+      .compass::after {
+        content: "✦";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: rgba(74, 58, 49, 0.28);
+        font-size: 34px;
+      }
+
+      .vision-block {
+        margin-top: 58px;
+        text-align: right;
+      }
+
+      .quote {
+        position: relative;
+        max-width: 235px;
+        margin-left: auto;
+        padding: 22px 0;
+        color: var(--soft-ink);
+        font-size: 15px;
+        line-height: 2.15;
+        letter-spacing: 0.12em;
+      }
+
+      .quote::before,
+      .quote::after {
+        content: "";
+        display: block;
+        width: 126px;
+        height: 1px;
+        margin: 0 0 18px auto;
+        background: var(--line);
+      }
+
+      .quote::after {
+        margin: 18px 0 0 auto;
+      }
+
+      .quote-mark {
+        color: rgba(74, 58, 49, 0.2);
+        font-family: Georgia, serif;
+        font-size: 30px;
+        line-height: 0;
+      }
+
+      .moon-scene {
+        position: relative;
+        width: 230px;
+        height: 168px;
+        margin-left: auto;
+        opacity: 0.78;
+        border-radius: 120px;
+        background:
+          radial-gradient(circle at 70% 30%, rgba(246, 219, 209, 0.95) 0 44px, transparent 45px),
+          radial-gradient(circle at 36% 52%, rgba(255, 255, 255, 0.62), transparent 24%),
+          linear-gradient(135deg, rgba(233, 197, 191, 0.28), rgba(170, 183, 184, 0.24)),
+          linear-gradient(to top, rgba(121, 133, 139, 0.18), transparent 55%);
+      }
+
+      .moon-scene::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 18px;
+        height: 52px;
+        background:
+          radial-gradient(ellipse at 14% 92%, rgba(106, 113, 116, 0.35) 0 26px, transparent 27px),
+          radial-gradient(ellipse at 68% 100%, rgba(106, 113, 116, 0.3) 0 56px, transparent 57px);
+        opacity: 0.45;
+      }
+
+      .moon-scene::after {
+        content: "";
+        position: absolute;
+        left: 54%;
+        bottom: 19px;
+        width: 15px;
+        height: 40px;
+        background:
+          radial-gradient(circle at 50% 9px, #4e403b 0 6px, transparent 7px),
+          linear-gradient(#4e403b, #4e403b);
+        background-position: top center, bottom center;
+        background-repeat: no-repeat;
+        background-size: 100% 16px, 3px 28px;
+      }
+
+      .stage {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        transform-origin: top center;
+      }
+
+      .phone {
+        position: relative;
+        width: min(100%, 430px);
+        height: 780px;
+        min-height: 690px;
+        overflow: hidden;
+        border: 1px solid rgba(82, 60, 52, 0.1);
+        border-radius: 46px;
+        background:
+          linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(249, 242, 233, 0.96)),
+          var(--paper);
+        box-shadow:
+          0 34px 88px rgba(92, 69, 61, 0.17),
+          0 8px 36px rgba(204, 127, 111, 0.12),
+          inset 0 0 0 10px rgba(255, 255, 255, 0.66),
+          inset 0 0 0 11px rgba(82, 60, 52, 0.045);
+      }
+
+      .phone::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.38;
+        background:
+          radial-gradient(circle at 20% 16%, rgba(233, 197, 191, 0.15), transparent 18%),
+          radial-gradient(circle at 82% 70%, rgba(184, 190, 176, 0.14), transparent 21%),
+          repeating-linear-gradient(90deg, rgba(42, 30, 22, 0.018) 0 1px, transparent 1px 11px);
+      }
+
+      .phone-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        height: 100%;
+        min-height: 0;
+        flex-direction: column;
+        padding: 28px 30px 30px;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 26px;
+        color: #111;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .status-icons {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .bar {
+        width: 4px;
+        border-radius: 2px;
+        background: #111;
+      }
+
+      .bar:nth-child(1) { height: 7px; }
+      .bar:nth-child(2) { height: 10px; }
+      .bar:nth-child(3) { height: 13px; }
+
+      .battery {
+        width: 24px;
+        height: 10px;
+        margin-left: 6px;
+        border: 1px solid #111;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #111 0 76%, transparent 77%);
+      }
+
+      .phone-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 38px;
+        margin-bottom: 18px;
+      }
+
+      .phone-title {
+        display: grid;
+        gap: 3px;
+      }
+
+      .phone-title strong {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+      }
+
+      .phone-title span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+      }
+
+      .screen {
+        display: none;
+        min-height: 0;
+        animation: fadeIn 220ms ease-out;
+      }
+
+      .screen.active {
+        display: block;
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 2px 62px;
+        scrollbar-width: none;
+      }
+
+      .screen.active::-webkit-scrollbar {
+        display: none;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(7px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .back {
+        width: 28px;
+        height: 28px;
+        background: transparent;
+        color: var(--ink);
+        font-size: 27px;
+        line-height: 1;
+      }
+
+      .lens {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .lens::before,
+      .lens::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .lens::before {
+        inset: 10px;
+        border: 1px solid rgba(60, 46, 37, 0.24);
+      }
+
+      .lens::after {
+        right: 6px;
+        top: 6px;
+        width: 7px;
+        height: 7px;
+        background: var(--copper);
+      }
+
+      .phone h2 {
+        margin: 0;
+        font-family: Georgia, "Songti SC", "STSong", serif;
+        font-size: 34px;
+        font-weight: 500;
+        line-height: 1.25;
+        letter-spacing: 0.05em;
+      }
+
+      .phone p {
+        margin: 0;
+        color: var(--soft-ink);
+        font-size: 14px;
+        line-height: 1.8;
+        letter-spacing: 0.08em;
+      }
+
+      .entry-copy {
+        margin: 42px 0 14px;
+        text-align: center;
+      }
+
+      .entry-copy p {
+        margin-top: 13px;
+      }
+
+      .cosmos-hero {
+        position: relative;
+        height: 258px;
+        margin: 0 -6px 14px;
+        overflow: hidden;
+      }
+
+      .cosmos-hero::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 14px;
+        width: 270px;
+        height: 270px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background:
+          repeating-radial-gradient(circle, transparent 0 26px, rgba(74, 58, 49, 0.072) 27px 28px),
+          radial-gradient(circle at 52% 46%, rgba(246, 225, 217, 0.76), transparent 21%);
+      }
+
+      .cosmos-hero::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 350px;
+        height: 120px;
+        transform: translateX(-50%);
+        background:
+          radial-gradient(ellipse at 10% 88%, rgba(117, 122, 124, 0.28) 0 38px, transparent 39px),
+          radial-gradient(ellipse at 82% 88%, rgba(117, 122, 124, 0.3) 0 48px, transparent 49px),
+          linear-gradient(to top, rgba(151, 161, 158, 0.24), transparent 62%);
+        opacity: 0.72;
+      }
+
+      .mountain-range {
+        position: absolute;
+        left: 50%;
+        bottom: 20px;
+        z-index: 1;
+        width: 360px;
+        height: 116px;
+        transform: translateX(-50%);
+        opacity: 0.46;
+        background:
+          linear-gradient(180deg, rgba(144, 142, 139, 0.12), rgba(92, 99, 101, 0.34)),
+          linear-gradient(135deg, #d5ccc5, #9aa6aa);
+        clip-path: polygon(0 82%, 7% 70%, 14% 76%, 22% 58%, 30% 76%, 40% 48%, 52% 78%, 62% 55%, 70% 74%, 82% 44%, 91% 69%, 100% 57%, 100% 100%, 0 100%);
+      }
+
+      .mountain-range::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 46px;
+        background: linear-gradient(to top, rgba(255, 253, 249, 0.72), transparent);
+      }
+
+      .orbit-planet {
+        position: absolute;
+        left: 50%;
+        top: 90px;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background:
+          radial-gradient(circle at 26% 28%, rgba(255, 238, 229, 0.48), transparent 24%),
+          linear-gradient(135deg, #5e4c4a, #211816);
+        box-shadow:
+          0 0 0 22px rgba(246, 225, 217, 0.5),
+          0 0 0 1px rgba(40, 30, 24, 0.08);
+      }
+
+      .orbit-planet::before {
+        content: "";
+        position: absolute;
+        left: -12px;
+        top: 24px;
+        width: 78px;
+        height: 1px;
+        background: rgba(74, 58, 49, 0.22);
+        transform: rotate(-24deg);
+      }
+
+      .orbit-dot {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--copper);
+      }
+
+      .orbit-dot.one { left: 86px; top: 100px; }
+      .orbit-dot.two { right: 68px; top: 132px; }
+      .orbit-dot.three { left: 226px; top: 52px; }
+
+      .hero-figure {
+        position: absolute;
+        left: 50%;
+        bottom: 22px;
+        z-index: 2;
+        width: 20px;
+        height: 58px;
+        transform: translateX(-50%);
+        background:
+          radial-gradient(circle at 50% 8px, #423632 0 6px, transparent 7px),
+          linear-gradient(#423632, #423632);
+        background-position: top center, bottom center;
+        background-repeat: no-repeat;
+        background-size: 100% 16px, 5px 44px;
+      }
+
+      .primary {
+        width: 100%;
+        min-height: 58px;
+        border: 1px solid rgba(116, 52, 39, 0.16);
+        border-radius: 10px;
+        color: #fff;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent),
+          linear-gradient(135deg, #c97961, #a44d31);
+        box-shadow: 0 18px 28px rgba(180, 90, 63, 0.22);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+      }
+
+      .primary:hover {
+        filter: saturate(1.06);
+        box-shadow: 0 22px 34px rgba(180, 90, 63, 0.28);
+      }
+
+      .secondary {
+        width: 100%;
+        min-height: 50px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--soft-ink);
+        background: rgba(255, 253, 249, 0.62);
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+      }
+
+      .secondary:hover {
+        border-color: rgba(180, 90, 63, 0.32);
+        color: var(--copper-dark);
+        background: rgba(255, 245, 239, 0.78);
+      }
+
+      .option-grid,
+      .choice-grid,
+      .mode-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .option-grid {
+        margin-top: 18px;
+      }
+
+      .option,
+      .form-card,
+      .choice,
+      .signal-step,
+      .episode-row,
+      .cliff {
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 250, 245, 0.34)),
+          rgba(255, 253, 249, 0.66);
+      }
+
+      .option,
+      .form-card,
+      .choice,
+      .fate-card,
+      .community-card,
+      .profile-cell,
+      .friend-card,
+      .share-strip,
+      .episode-row {
+        transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+      }
+
+      button.option,
+      button.form-card,
+      button.choice,
+      button.fate-card,
+      button.community-card,
+      button.profile-cell,
+      button.friend-card,
+      button.share-strip,
+      button.episode-row {
+        width: 100%;
+        color: inherit;
+        text-align: left;
+      }
+
+      .option:hover,
+      .form-card:hover,
+      .choice:hover,
+      .fate-card:hover,
+      .community-card:hover,
+      .profile-cell:hover,
+      .friend-card:hover,
+      .share-strip:hover,
+      .episode-row:hover {
+        border-color: rgba(180, 90, 63, 0.28);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 246, 239, 0.48)),
+          rgba(255, 247, 241, 0.8);
+        box-shadow: 0 12px 26px rgba(92, 69, 61, 0.08);
+      }
+
+      .choice.selected,
+      .fate-card.selected {
+        border-color: rgba(180, 90, 63, 0.55);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 239, 230, 0.54)),
+          rgba(255, 243, 236, 0.86);
+        box-shadow: inset 0 0 0 1px rgba(180, 90, 63, 0.18), 0 12px 26px rgba(180, 90, 63, 0.12);
+      }
+
+      .option {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 10px;
+        align-items: center;
+        min-height: 74px;
+        padding: 10px;
+      }
+
+      .option.wide {
+        grid-column: 1 / -1;
+      }
+
+      .icon {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        color: var(--soft-ink);
+        background:
+          radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.78), transparent 35%),
+          rgba(233, 197, 191, 0.24);
+        font-family: Georgia, serif;
+        font-size: 18px;
+      }
+
+      .option strong,
+      .form-card strong,
+      .choice strong,
+      .signal-step strong,
+      .episode-row strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 15px;
+        letter-spacing: 0.08em;
+      }
+
+      .option span,
+      .form-card span,
+      .choice span,
+      .signal-step span,
+      .episode-row span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+      }
+
+      .bottom-note {
+        position: relative;
+        margin-top: 16px;
+        padding-top: 14px;
+        color: var(--soft-ink);
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 0.14em;
+      }
+
+      .bottom-note::before {
+        content: "";
+        display: block;
+        width: 160px;
+        height: 1px;
+        margin: 0 auto 13px;
+        background:
+          linear-gradient(90deg, transparent, var(--line), transparent);
+      }
+
+      .calibration-head {
+        display: grid;
+        gap: 20px;
+        margin: 6px 0 16px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 0 10px;
+        font-family: Georgia, "Songti SC", "STSong", serif;
+        font-size: 20px;
+        letter-spacing: 0.08em;
+      }
+
+      .section-number {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--soft-ink);
+        font-family: Georgia, serif;
+        font-size: 13px;
+      }
+
+      .progress {
+        display: flex;
+        justify-content: center;
+        gap: 44px;
+      }
+
+      .dot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--soft-ink);
+        background: rgba(255, 253, 249, 0.66);
+        font-size: 12px;
+      }
+
+      .dot + .dot::before {
+        content: "";
+        position: absolute;
+        right: 23px;
+        width: 44px;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .dot.active {
+        border-color: var(--copper);
+        color: #fff;
+        background: var(--copper);
+      }
+
+      .form-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .field-card {
+        display: grid;
+        gap: 8px;
+        padding: 12px 13px;
+      }
+
+      .field-label {
+        display: grid;
+        gap: 3px;
+      }
+
+      .field-label strong {
+        color: var(--ink);
+        font-size: 15px;
+        letter-spacing: 0.08em;
+      }
+
+      .field-label span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 8px;
+        color: var(--ink);
+        background: rgba(255, 253, 249, 0.72);
+        font: inherit;
+        font-size: 14px;
+        letter-spacing: 0.04em;
+      }
+
+      .form-input {
+        min-height: 42px;
+        padding: 0 12px;
+      }
+
+      .form-textarea {
+        min-height: 72px;
+        resize: none;
+        padding: 11px 12px;
+        line-height: 1.65;
+      }
+
+      .branch-summary {
+        display: grid;
+        grid-template-columns: 30px 1fr;
+        gap: 8px;
+        align-items: start;
+        margin: 10px 0 12px;
+        padding: 10px 12px;
+        border: 1px solid rgba(180, 90, 63, 0.2);
+        border-radius: 10px;
+        color: #8d4d3c;
+        background: rgba(255, 241, 234, 0.66);
+        font-size: 12px;
+        line-height: 1.65;
+        letter-spacing: 0.06em;
+      }
+
+      .form-card,
+      .choice {
+        padding: 12px 13px;
+      }
+
+      .form-card {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        align-items: center;
+        min-height: 72px;
+      }
+
+      .form-card.field-card {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .choice {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        gap: 8px;
+        align-items: center;
+        min-height: 76px;
+      }
+
+      .mode-grid {
+        margin-bottom: 16px;
+      }
+
+      .screen[data-screen="1"] .section-title,
+      .screen[data-screen="6"] .section-title,
+      .screen[data-screen="7"] .section-title {
+        margin: 6px 0 8px;
+        font-size: 19px;
+      }
+
+      .screen[data-screen="1"] .form-stack,
+      .screen[data-screen="6"] .form-stack,
+      .screen[data-screen="7"] .form-stack {
+        gap: 8px;
+      }
+
+      .screen[data-screen="1"] .form-card,
+      .screen[data-screen="6"] .form-card,
+      .screen[data-screen="7"] .form-card {
+        min-height: 62px;
+        padding: 9px 12px;
+      }
+
+      .screen[data-screen="1"] .choice-grid,
+      .screen[data-screen="1"] .mode-grid,
+      .screen[data-screen="6"] .choice-grid,
+      .screen[data-screen="6"] .mode-grid,
+      .screen[data-screen="7"] .choice-grid,
+      .screen[data-screen="7"] .mode-grid {
+        gap: 8px;
+      }
+
+      .screen[data-screen="1"] .choice,
+      .screen[data-screen="6"] .choice,
+      .screen[data-screen="7"] .choice {
+        min-height: 64px;
+        padding: 9px 10px;
+      }
+
+      .screen[data-screen="1"] .icon,
+      .screen[data-screen="6"] .icon,
+      .screen[data-screen="7"] .icon {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+      }
+
+      .screen[data-screen="1"] .primary,
+      .screen[data-screen="6"] .primary,
+      .screen[data-screen="7"] .primary {
+        min-height: 56px;
+      }
+
+      .radar-wrap {
+        position: relative;
+        height: 310px;
+        margin: 18px 0 4px;
+      }
+
+      .radar {
+        position: absolute;
+        left: 50%;
+        top: 2px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+        background:
+          repeating-radial-gradient(circle, transparent 0 24px, rgba(74, 58, 49, 0.072) 25px 26px),
+          radial-gradient(circle at center, rgba(180, 90, 63, 0.34), transparent 12%);
+      }
+
+      .radar::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 320px;
+        height: 1px;
+        transform: translate(-50%, -50%);
+        background:
+          linear-gradient(90deg, transparent, rgba(180, 90, 63, 0.4), transparent);
+        animation: pulse 1.6s ease-in-out infinite alternate;
+      }
+
+      .radar::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--copper);
+        box-shadow: 0 0 22px rgba(180, 90, 63, 0.45);
+      }
+
+      .radar-dot {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--copper);
+      }
+
+      .radar-dot.dark {
+        background: #211816;
+      }
+
+      .radar-dot.a { left: 82px; top: 116px; }
+      .radar-dot.b { right: 82px; top: 96px; }
+      .radar-dot.c { left: 128px; bottom: 78px; }
+      .radar-dot.d { right: 140px; bottom: 66px; }
+
+      @keyframes pulse {
+        from { transform: translate(-50%, -50%) scaleX(0.7); opacity: 0.45; }
+        to { transform: translate(-50%, -50%) scaleX(1); opacity: 0.95; }
+      }
+
+      .signal-percent {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 4px;
+        color: var(--copper);
+        text-align: center;
+        font-family: Georgia, serif;
+        font-size: 45px;
+      }
+
+      .signal-percent .percent-number,
+      .signal-percent .percent-symbol {
+        display: inline;
+      }
+
+      .signal-percent .signal-label {
+        display: block;
+        margin-top: 2px;
+        color: var(--soft-ink);
+        font-family: inherit;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+      }
+
+      .signal-list {
+        display: grid;
+        gap: 9px;
+        margin-top: 10px;
+      }
+
+      .signal-step {
+        display: grid;
+        grid-template-columns: 42px 1fr 34px;
+        align-items: center;
+        min-height: 65px;
+        padding: 10px 12px;
+      }
+
+      .ring {
+        width: 26px;
+        height: 26px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .ring.done {
+        background:
+          radial-gradient(circle, var(--copper) 0 30%, transparent 32%),
+          rgba(255, 253, 249, 0.58);
+      }
+
+      .signal-foot {
+        margin-top: 16px;
+        color: var(--soft-ink);
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.8;
+        letter-spacing: 0.12em;
+      }
+
+      .signal-complete {
+        display: none;
+        margin-top: 12px;
+      }
+
+      .screen.ready .signal-complete {
+        display: block;
+      }
+
+      .episode-copy {
+        margin: 18px 0 16px;
+      }
+
+      .episode-copy h2 {
+        font-size: 35px;
+      }
+
+      .episode-copy p {
+        margin-top: 12px;
+      }
+
+      .story-script {
+        margin: 0 0 14px;
+        padding: 15px 15px 13px;
+        border: 1px solid rgba(180, 90, 63, 0.22);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(255, 246, 241, 0.42)),
+          rgba(255, 253, 249, 0.74);
+        box-shadow: 0 14px 30px rgba(92, 69, 61, 0.08);
+      }
+
+      .story-script-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 11px;
+        color: var(--copper);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .story-script-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(180, 90, 63, 0.22), transparent);
+      }
+
+      .story-script p {
+        margin: 0 0 9px;
+        color: #3d302c;
+        font-size: 14px;
+        line-height: 1.9;
+        letter-spacing: 0.05em;
+      }
+
+      .story-script p:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .continue-comic {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 16px;
+        padding: 14px;
+        border: 1px solid rgba(180, 90, 63, 0.24);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 241, 233, 0.5)),
+          rgba(255, 252, 248, 0.78);
+        box-shadow: 0 14px 28px rgba(180, 90, 63, 0.1);
+      }
+
+      .continue-comic strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 17px;
+        letter-spacing: 0.08em;
+      }
+
+      .continue-comic span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.55;
+        letter-spacing: 0.05em;
+      }
+
+      .continue-comic .paid-preview {
+        margin: 0;
+      }
+
+      .story-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+        padding-top: 11px;
+        border-top: 1px solid rgba(82, 60, 52, 0.08);
+      }
+
+      .story-meta span {
+        border: 1px solid rgba(180, 90, 63, 0.18);
+        border-radius: 999px;
+        padding: 5px 8px;
+        color: #8d4d3c;
+        background: rgba(255, 240, 234, 0.62);
+        font-size: 11px;
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+      }
+
+      .episode-stack-title {
+        margin: 10px 0 8px;
+        color: var(--soft-ink);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .episode-stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .episode-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 222px 1fr;
+        min-height: 94px;
+        overflow: hidden;
+      }
+
+      .panel-art {
+        position: relative;
+        min-height: 94px;
+        overflow: hidden;
+        border-right: 1px solid rgba(82, 60, 52, 0.08);
+        background:
+          linear-gradient(to top, rgba(28, 31, 35, 0.5), transparent 60%),
+          radial-gradient(circle at 74% 22%, rgba(255, 229, 218, 0.9), transparent 17%),
+          radial-gradient(circle at 23% 32%, rgba(255, 255, 255, 0.48), transparent 16%),
+          linear-gradient(135deg, #d9d1ce, #8fa0a5 50%, #2e3b42);
+      }
+
+      .panel-art::before {
+        content: "";
+        position: absolute;
+        left: 55%;
+        bottom: -4px;
+        width: 62px;
+        height: 92px;
+        transform: translateX(-50%);
+        background:
+          radial-gradient(ellipse at 38% 18%, rgba(42, 35, 38, 0.92) 0 14px, transparent 15px),
+          radial-gradient(circle at 52% 22%, #f3c9ba 0 13px, transparent 14px),
+          radial-gradient(ellipse at 49% 37%, rgba(52, 42, 47, 0.78) 0 18px, transparent 19px),
+          radial-gradient(ellipse at 50% 88%, rgba(40, 47, 52, 0.9) 0 29px, transparent 30px);
+      }
+
+      .panel-art.rose {
+        background:
+          linear-gradient(to top, rgba(72, 50, 60, 0.45), transparent 60%),
+          radial-gradient(circle at 27% 24%, rgba(255, 231, 222, 0.92), transparent 18%),
+          radial-gradient(circle at 80% 62%, rgba(233, 197, 191, 0.32), transparent 22%),
+          linear-gradient(135deg, #eac1bd, #9d9299 48%, #39444b);
+      }
+
+      .panel-art.blue {
+        background:
+          linear-gradient(to top, rgba(45, 53, 58, 0.44), transparent 60%),
+          radial-gradient(circle at 66% 20%, rgba(255, 230, 218, 0.86), transparent 17%),
+          radial-gradient(circle at 23% 34%, rgba(255, 255, 255, 0.42), transparent 17%),
+          linear-gradient(135deg, #cfc7c6, #91a5ab 50%, #34434a);
+      }
+
+      .panel-art.message::after {
+        content: "";
+        position: absolute;
+        right: 22px;
+        top: 18px;
+        width: 44px;
+        height: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.54);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .panel-art.table::before {
+        left: 48%;
+      }
+
+      .panel-art.table::after {
+        content: "";
+        position: absolute;
+        left: 20px;
+        bottom: 16px;
+        width: 70px;
+        height: 30px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.18);
+        box-shadow: 0 -18px 0 -9px rgba(255, 255, 255, 0.22);
+      }
+
+      .panel-art.rain::before {
+        left: 34%;
+      }
+
+      .panel-art.rain::after {
+        content: "";
+        position: absolute;
+        right: 34px;
+        bottom: -4px;
+        width: 58px;
+        height: 90px;
+        background:
+          radial-gradient(ellipse at 39% 18%, rgba(42, 35, 38, 0.9) 0 14px, transparent 15px),
+          radial-gradient(circle at 52% 22%, #f3c9ba 0 13px, transparent 14px),
+          radial-gradient(ellipse at 50% 37%, rgba(52, 42, 47, 0.76) 0 18px, transparent 19px),
+          radial-gradient(ellipse at 50% 88%, rgba(40, 47, 52, 0.86) 0 28px, transparent 29px);
+      }
+
+      .panel-art.phone-hand::before {
+        left: 48%;
+        bottom: -22px;
+        width: 108px;
+        height: 78px;
+        background:
+          radial-gradient(ellipse at 28% 74%, rgba(55, 48, 45, 0.84) 0 28px, transparent 29px),
+          radial-gradient(ellipse at 72% 72%, rgba(55, 48, 45, 0.78) 0 30px, transparent 31px),
+          linear-gradient(105deg, transparent 0 35%, #24272c 36% 66%, transparent 67%);
+      }
+
+      .panel-art.phone-hand::after {
+        content: "";
+        position: absolute;
+        left: 86px;
+        top: 20px;
+        width: 52px;
+        height: 68px;
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent),
+          #1f2226;
+        box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.08);
+        transform: rotate(-8deg);
+      }
+
+      .episode-text {
+        position: relative;
+        padding: 18px 14px;
+      }
+
+      .episode-text::after {
+        content: "";
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        transform: translateY(-50%);
+        background: radial-gradient(circle, var(--copper) 0 22%, transparent 24%);
+      }
+
+      .cliff {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 12px;
+        align-items: center;
+        margin: 12px 0 14px;
+        padding: 13px 15px;
+        border-color: rgba(180, 90, 63, 0.28);
+        color: #8d4d3c;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 18px;
+        line-height: 1.65;
+      }
+
+      .cliff .compass {
+        width: 40px;
+        height: 40px;
+        margin: 0;
+      }
+
+      .cliff .compass::before {
+        top: -5px;
+        height: 50px;
+      }
+
+      .cliff .compass::after {
+        font-size: 21px;
+      }
+
+      .episode-actions {
+        display: grid;
+        gap: 10px;
+      }
+
+      .result-confirm,
+      .paid-preview {
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 250, 245, 0.34)),
+          rgba(255, 253, 249, 0.66);
+      }
+
+      .result-confirm {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 14px;
+      }
+
+      .result-confirm strong,
+      .paid-preview strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 16px;
+        letter-spacing: 0.08em;
+      }
+
+      .result-confirm span,
+      .paid-preview span {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.55;
+        letter-spacing: 0.05em;
+      }
+
+      .result-actions {
+        display: grid;
+        gap: 9px;
+        margin-top: 2px;
+      }
+
+      .paid-preview {
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        gap: 12px;
+        align-items: center;
+        margin: 12px 0;
+        padding: 12px;
+      }
+
+      .paid-preview .icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+      }
+
+      .share-strip {
+        display: grid;
+        grid-template-columns: 76px 1fr;
+        gap: 12px;
+        align-items: center;
+        margin: 12px 0;
+        padding: 12px;
+        border: 1px solid rgba(180, 90, 63, 0.24);
+        border-radius: 10px;
+        background: rgba(255, 241, 234, 0.66);
+      }
+
+      button.share-strip {
+        text-align: left;
+      }
+
+      .share-thumb {
+        position: relative;
+        height: 58px;
+        overflow: hidden;
+        border-radius: 8px;
+        background:
+          linear-gradient(to top, rgba(43, 47, 52, 0.55), transparent 62%),
+          radial-gradient(circle at 70% 20%, rgba(255, 226, 215, 0.9), transparent 18%),
+          linear-gradient(135deg, #e6c8c2, #8fa0a5);
+      }
+
+      .share-strip strong,
+      .archive-title,
+      .community-card strong,
+      .profile-cell strong,
+      .friend-card strong,
+      .fate-card strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--ink);
+        font-size: 15px;
+        letter-spacing: 0.08em;
+      }
+
+      .share-strip span,
+      .community-card span,
+      .profile-cell span,
+      .friend-card span,
+      .fate-card span,
+      .timeline-row strong {
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+      }
+
+      .fate-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .fate-card,
+      .community-card,
+      .profile-cell,
+      .friend-card,
+      .timeline {
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 10px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 250, 245, 0.34)),
+          rgba(255, 253, 249, 0.66);
+      }
+
+      .fate-card {
+        min-height: 88px;
+        padding: 10px 8px;
+        text-align: center;
+      }
+
+      .fate-card .icon {
+        margin: 0 auto 7px;
+      }
+
+      .timeline {
+        margin-top: 10px;
+        padding: 10px 12px;
+      }
+
+      .toast {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 34px;
+        z-index: 8;
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 9px;
+        align-items: center;
+        min-height: 48px;
+        padding: 10px 13px;
+        border: 1px solid rgba(180, 90, 63, 0.24);
+        border-radius: 12px;
+        color: #7c4436;
+        background: rgba(255, 246, 240, 0.96);
+        box-shadow: 0 18px 36px rgba(92, 69, 61, 0.18);
+        font-size: 12px;
+        line-height: 1.45;
+        letter-spacing: 0.06em;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(12px);
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .sheet {
+        position: absolute;
+        inset: 0;
+        z-index: 7;
+        display: none;
+        align-items: end;
+        padding: 22px;
+        background: rgba(33, 24, 22, 0.25);
+        backdrop-filter: blur(5px);
+      }
+
+      .sheet.open {
+        display: flex;
+      }
+
+      .sheet-panel {
+        width: 100%;
+        max-height: 88%;
+        overflow-y: auto;
+        border: 1px solid rgba(82, 60, 52, 0.14);
+        border-radius: 18px 18px 28px 28px;
+        background:
+          linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(249, 242, 233, 0.98)),
+          var(--paper);
+        box-shadow: 0 30px 70px rgba(38, 29, 25, 0.22);
+        padding: 18px;
+      }
+
+      .sheet-head {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .sheet-head strong {
+        display: block;
+        color: var(--ink);
+        font-size: 17px;
+        letter-spacing: 0.08em;
+      }
+
+      .sheet-head span {
+        display: block;
+        margin-top: 5px;
+        color: var(--soft-ink);
+        font-size: 12px;
+        line-height: 1.5;
+        letter-spacing: 0.05em;
+      }
+
+      .sheet-close {
+        display: grid;
+        place-items: center;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--soft-ink);
+        background: rgba(255, 253, 249, 0.72);
+        font-size: 20px;
+      }
+
+      .share-card-preview {
+        position: relative;
+        min-height: 240px;
+        overflow: hidden;
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 14px;
+        padding: 18px;
+        color: #fff;
+        background:
+          linear-gradient(to top, rgba(32, 31, 35, 0.78), rgba(32, 31, 35, 0.12) 62%),
+          radial-gradient(circle at 72% 18%, rgba(255, 226, 216, 0.92), transparent 18%),
+          radial-gradient(circle at 23% 30%, rgba(255, 255, 255, 0.44), transparent 17%),
+          linear-gradient(135deg, #e8bdb7, #8ea2a6 50%, #27343b);
+      }
+
+      .share-card-preview::after {
+        content: "";
+        position: absolute;
+        right: 36px;
+        bottom: -10px;
+        width: 98px;
+        height: 150px;
+        background:
+          radial-gradient(ellipse at 39% 18%, rgba(44, 35, 39, 0.94) 0 23px, transparent 24px),
+          radial-gradient(circle at 52% 23%, #f4cabb 0 22px, transparent 23px),
+          radial-gradient(ellipse at 49% 39%, rgba(62, 48, 55, 0.82) 0 30px, transparent 31px),
+          radial-gradient(ellipse at 52% 88%, rgba(42, 51, 56, 0.92) 0 48px, transparent 49px);
+      }
+
+      .share-card-preview small,
+      .share-card-preview strong,
+      .share-card-preview span {
+        position: relative;
+        z-index: 1;
+        display: block;
+      }
+
+      .share-card-preview small {
+        opacity: 0.78;
+        font-family: Georgia, serif;
+        letter-spacing: 0.14em;
+      }
+
+      .share-card-preview strong {
+        max-width: 238px;
+        margin-top: 64px;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 26px;
+        font-weight: 500;
+        line-height: 1.28;
+        letter-spacing: 0.06em;
+      }
+
+      .share-card-preview span {
+        margin-top: 12px;
+        opacity: 0.82;
+        font-size: 12px;
+        line-height: 1.55;
+        letter-spacing: 0.08em;
+      }
+
+      .rewrite-options {
+        display: grid;
+        gap: 9px;
+      }
+
+      .timeline-row {
+        display: grid;
+        grid-template-columns: 70px 1fr;
+        gap: 10px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(55, 42, 34, 0.08);
+      }
+
+      .timeline-row:last-child {
+        border-bottom: 0;
+      }
+
+      .timeline-row small {
+        color: var(--copper);
+        font-family: Georgia, serif;
+        letter-spacing: 0.04em;
+      }
+
+      .community-hero,
+      .profile-hero {
+        margin: 18px 0 14px;
+      }
+
+      .community-hero h2,
+      .profile-hero h2 {
+        font-size: 33px;
+      }
+
+      .community-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .community-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 12px 0;
+        padding: 5px;
+        border: 1px solid rgba(82, 60, 52, 0.12);
+        border-radius: 12px;
+        background: rgba(255, 253, 249, 0.58);
+      }
+
+      .community-tab {
+        min-height: 42px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        color: var(--soft-ink);
+        background: transparent;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transition: border-color 160ms ease, color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+      }
+
+      .community-tab.active {
+        border-color: rgba(180, 90, 63, 0.22);
+        color: #fff;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent),
+          linear-gradient(135deg, #c97961, #a44d31);
+        box-shadow: 0 10px 22px rgba(180, 90, 63, 0.18);
+      }
+
+      .community-panel {
+        display: none;
+      }
+
+      .community-panel.active {
+        display: grid;
+        gap: 10px;
+      }
+
+      .community-card {
+        overflow: hidden;
+      }
+
+      .community-cover {
+        position: relative;
+        min-height: 122px;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(82, 60, 52, 0.08);
+        background:
+          linear-gradient(to top, rgba(74, 54, 63, 0.45), transparent 60%),
+          radial-gradient(circle at 74% 18%, rgba(255, 226, 216, 0.88), transparent 18%),
+          radial-gradient(circle at 23% 31%, rgba(255, 255, 255, 0.48), transparent 17%),
+          linear-gradient(135deg, #edcbc5, #b9a7ad 46%, #6d8181);
+      }
+
+      .community-cover::before {
+        content: "";
+        position: absolute;
+        left: 24px;
+        bottom: 18px;
+        width: 86px;
+        height: 58px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 5px;
+        background:
+          linear-gradient(135deg, transparent 48%, rgba(255, 255, 255, 0.5) 49% 51%, transparent 52%),
+          rgba(255, 255, 255, 0.16);
+        transform: rotate(-6deg);
+      }
+
+      .community-cover::after {
+        content: "";
+        position: absolute;
+        right: 42px;
+        bottom: -5px;
+        width: 72px;
+        height: 106px;
+        background:
+          radial-gradient(ellipse at 39% 18%, rgba(50, 40, 45, 0.92) 0 19px, transparent 20px),
+          radial-gradient(circle at 52% 23%, #f4cabb 0 18px, transparent 19px),
+          radial-gradient(ellipse at 49% 38%, rgba(62, 48, 55, 0.78) 0 24px, transparent 25px),
+          radial-gradient(ellipse at 52% 87%, rgba(46, 54, 57, 0.9) 0 34px, transparent 35px);
+      }
+
+      .community-body {
+        padding: 12px 13px;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 10px;
+      }
+
+      .pill {
+        border: 1px solid rgba(180, 90, 63, 0.2);
+        border-radius: 999px;
+        padding: 5px 9px;
+        color: #8d4d3c;
+        background: rgba(255, 240, 234, 0.66);
+        font-size: 11px;
+      }
+
+      .profile-portrait {
+        position: relative;
+        min-height: 174px;
+        margin: 14px 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background:
+          linear-gradient(to top, rgba(65, 52, 59, 0.48), transparent 60%),
+          radial-gradient(circle at 70% 20%, rgba(255, 226, 216, 0.9), transparent 18%),
+          radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.48), transparent 17%),
+          linear-gradient(135deg, #edcdc7, #b4a9b0 48%, #6f8585);
+      }
+
+      .profile-portrait::before {
+        content: "";
+        position: absolute;
+        left: 23px;
+        top: 22px;
+        width: 72px;
+        height: 92px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 6px;
+        background:
+          radial-gradient(circle at 50% 33%, rgba(255, 231, 221, 0.72), transparent 22%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+        transform: rotate(5deg);
+      }
+
+      .profile-portrait::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 124px;
+        height: 152px;
+        transform: translateX(-50%);
+        background:
+          radial-gradient(ellipse at 42% 19%, rgba(56, 46, 49, 0.9) 0 24px, transparent 25px),
+          radial-gradient(circle at 50% 20%, #f3cdbc 0 24px, transparent 25px),
+          radial-gradient(ellipse at 50% 36%, rgba(62, 50, 56, 0.82) 0 30px, transparent 31px),
+          radial-gradient(ellipse at 52% 87%, #28323a 0 52px, transparent 53px);
+      }
+
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .profile-cell,
+      .friend-card {
+        padding: 11px 12px;
+      }
+
+      .profile-wide {
+        grid-column: 1 / -1;
+      }
+
+      .bottom-line {
+        position: absolute;
+        left: 68px;
+        right: 68px;
+        bottom: 18px;
+        height: 5px;
+        border-radius: 999px;
+        background: #111;
+      }
+
+      .page-switch {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 24px;
+      }
+
+      .page-switch button {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--soft-ink);
+        background: rgba(255, 252, 247, 0.72);
+        font-family: Georgia, serif;
+      }
+
+      .page-switch button.active {
+        border-color: var(--copper);
+        color: #fff;
+        background: var(--copper);
+        box-shadow: 0 12px 26px rgba(180, 90, 63, 0.24);
+      }
+
+      .mobile-notes {
+        display: none;
+      }
+
+      @media (min-width: 961px) and (max-height: 980px) {
+        .board {
+          align-items: start;
+          padding-top: 18px;
+        }
+
+        .stage {
+          transform: scale(0.86);
+        }
+
+        .side {
+          min-height: 730px;
+        }
+      }
+
+      @media (min-width: 961px) and (max-height: 860px) {
+        .stage {
+          transform: scale(0.8);
+        }
+      }
+
+      @media (min-width: 961px) and (max-height: 720px) {
+        .stage {
+          transform: scale(0.72);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .board {
+          display: block;
+          width: min(100%, 530px);
+          padding: 22px 16px 36px;
+        }
+
+        .side {
+          display: none;
+        }
+
+        .stage {
+          gap: 18px;
+        }
+
+        .mobile-notes {
+          display: block;
+          margin-bottom: 18px;
+        }
+
+        .mobile-notes .page-number {
+          margin-top: 0;
+        }
+
+        .phone {
+          width: 100%;
+        }
+
+        .episode-row {
+          grid-template-columns: 42% 1fr;
+        }
+      }
+
+      @media (max-width: 460px) {
+        .phone-inner {
+          padding: 25px 20px 30px;
+        }
+
+        .phone h2 {
+          font-size: 30px;
+        }
+
+        .option-grid,
+        .choice-grid,
+        .mode-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .episode-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <aside class="side left-side">
+        <div>
+          <div class="brand-note">
+            <strong>Parallel Life</strong>
+            命运操作系统
+          </div>
+
+          <div class="page-number" id="sideNumber">01</div>
+          <div class="rule"></div>
+          <h1 id="sideTitle">宇宙入口</h1>
+          <p class="subtitle" id="sideSubtitle">产品首页</p>
+        </div>
+
+        <p class="caption-block" id="sideDescription">
+          这里是你进入平行人生的第一个入口。每一次连接，都是一次看见更多可能的开始。
+        </p>
+
+        <div class="texture-block" id="sideSystem">
+          <strong>Orbital System</strong>
+          平行轨道系统
+          <div class="orbital"></div>
+        </div>
+
+        <div class="texture-block">
+          <strong>Paper Texture</strong>
+          档案纸质感
+          <div class="paper-swatch"></div>
+        </div>
+
+        <div class="texture-block">
+          <strong>Accent Color</strong>
+          点缀色：绣橙
+          <div class="accent-dot"></div>
+        </div>
+      </aside>
+
+      <section class="stage" aria-label="平行人生页面预览">
+        <div class="mobile-notes">
+          <div class="page-number" id="mobileNumber">01</div>
+          <div class="rule"></div>
+          <h1 id="mobileTitle">宇宙入口</h1>
+        </div>
+
+        <div class="phone">
+          <div class="phone-inner">
+            <div class="status">
+              <span>9:41</span>
+              <span class="status-icons"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="battery"></i></span>
+            </div>
+
+            <section class="screen active" data-screen="0">
+              <div class="phone-head">
+                <div></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="entry-copy">
+                <h2>看看另一个你，今天过着怎样的人生</h2>
+                <p>输入一个没走过的选择，生成你的平行人生漫剧。</p>
+              </div>
+
+              <div class="cosmos-hero">
+                <div class="orbit-planet"></div>
+                <i class="orbit-dot one"></i>
+                <i class="orbit-dot two"></i>
+                <i class="orbit-dot three"></i>
+                <div class="mountain-range"></div>
+                <div class="hero-figure"></div>
+              </div>
+
+              <button class="primary" type="button" data-go="1">✦ 连接另一个我</button>
+
+              <div class="option-grid">
+                <button class="option" type="button" data-go="6"><div class="icon">♙</div><div><strong>如果不是我</strong><span>快速体验一个人设</span></div></button>
+                <button class="option" type="button" data-go="1"><div class="icon">◇</div><div><strong>如果当初</strong><span>从遗憾开始</span></div></button>
+                <button class="option wide" type="button" data-go="7"><div class="icon">↺</div><div><strong>如果继续</strong><span>更像真实的我</span></div></button>
+              </div>
+
+              <div class="bottom-note">不知道怎么选？想快就选如果当初，想更像自己就选如果继续。</div>
+            </section>
+
+            <section class="screen" data-screen="6">
+              <div class="phone-head">
+                <button class="back" type="button" data-go="0">‹</button>
+                <div class="phone-title"><strong>如果不是我</strong></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="entry-copy" style="margin: 24px 0 18px;">
+                <h2>亲手捏出另一个我</h2>
+                <p>适合想马上体验一个人设的人。选出性格、野心、遗憾和关键词，系统会让这个人设开始过另一条人生。</p>
+              </div>
+
+              <div class="section-title"><span class="section-number">1</span>性格底色</div>
+              <div class="choice-grid">
+                <button class="choice selected" type="button" data-choice="rolePersonality" data-value="冷静克制"><div class="icon">◐</div><div><strong>冷静克制</strong><span>把情绪藏得很深</span></div></button>
+                <button class="choice" type="button" data-choice="rolePersonality" data-value="热烈冲动"><div class="icon">✦</div><div><strong>热烈冲动</strong><span>先行动再解释</span></div></button>
+                <button class="choice" type="button" data-choice="rolePersonality" data-value="敏感清醒"><div class="icon">◇</div><div><strong>敏感清醒</strong><span>看得太明白</span></div></button>
+                <button class="choice" type="button" data-choice="rolePersonality" data-value="自由叛逆"><div class="icon">↗</div><div><strong>自由叛逆</strong><span>不想按剧本活</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">2</span>野心和遗憾</div>
+              <div class="choice-grid">
+                <button class="choice selected" type="button" data-choice="roleAmbition" data-value="想做成一件大事"><div class="icon">▣</div><div><strong>做成大事</strong><span>想被看见一次</span></div></button>
+                <button class="choice" type="button" data-choice="roleAmbition" data-value="想逃离熟悉生活"><div class="icon">▥</div><div><strong>逃离熟悉</strong><span>离开原来的轨道</span></div></button>
+                <button class="choice selected" type="button" data-choice="roleRegret" data-value="没说出口的话"><div class="icon">♙</div><div><strong>没说出口</strong><span>那句话一直留着</span></div></button>
+                <button class="choice" type="button" data-choice="roleRegret" data-value="没走出去的那年"><div class="icon">◷</div><div><strong>没走出去</strong><span>那年留在原地</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">3</span>人生关键词</div>
+              <div class="choice-grid">
+                <button class="choice selected" type="button" data-choice="roleKeyword" data-value="重启"><div class="icon">↺</div><div><strong>重启</strong><span>从某一天重新开始</span></div></button>
+                <button class="choice" type="button" data-choice="roleKeyword" data-value="野心"><div class="icon">✧</div><div><strong>野心</strong><span>终于承认想赢</span></div></button>
+                <button class="choice" type="button" data-choice="roleKeyword" data-value="告别"><div class="icon">⌖</div><div><strong>告别</strong><span>把旧关系说清楚</span></div></button>
+                <button class="choice" type="button" data-choice="roleKeyword" data-value="远走"><div class="icon">↗</div><div><strong>远走</strong><span>去一个没人认识你的地方</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">4</span>年龄阶段</div>
+              <div class="choice-grid">
+                <button class="choice" type="button" data-choice="roleAge" data-value="18-24 岁"><div class="icon">18</div><div><strong>18-24 岁</strong><span>第一次离开原来的路</span></div></button>
+                <button class="choice selected" type="button" data-choice="roleAge" data-value="25-30 岁"><div class="icon">25</div><div><strong>25-30 岁</strong><span>最容易偏移的阶段</span></div></button>
+                <button class="choice" type="button" data-choice="roleAge" data-value="31-38 岁"><div class="icon">31</div><div><strong>31-38 岁</strong><span>开始重新定义自己</span></div></button>
+                <button class="choice" type="button" data-choice="roleAge" data-value="未来的我"><div class="icon">∞</div><div><strong>未来的我</strong><span>先看更远的可能</span></div></button>
+              </div>
+
+              <div class="branch-summary"><span>♙</span><span id="rolePreview">将生成：冷静克制 · 想做成一件大事 · 没说出口的话 · 重启 · 25-30 岁</span></div>
+
+              <button class="primary" type="button" data-start-generation data-generation-mode="role">✦ 生成这个另一个我</button>
+              <div class="bottom-note">不用填写真实资料，先让一个人设替你走进另一条人生。</div>
+            </section>
+
+            <section class="screen" data-screen="1">
+              <div class="phone-head">
+                <button class="back" type="button" data-go="0">‹</button>
+                <div class="phone-title"><strong>写下那个没走过的选择</strong></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="entry-copy" style="margin: 28px 0 18px;">
+                <h2>如果那天，你选了另一边</h2>
+                <p>不用填资料，只要写下一个没走过的选择，系统会从那里生成另一条人生。</p>
+              </div>
+
+              <div class="section-title"><span class="section-number">1</span>选择一个分岔</div>
+              <div class="choice-grid">
+                <button class="choice" type="button" data-choice="branch" data-value="没去的城市"><div class="icon">▥</div><div><strong>没去的城市</strong><span>如果当时去了那里</span></div></button>
+                <button class="choice selected" type="button" data-choice="branch" data-value="没有联系的人"><div class="icon">♙</div><div><strong>没有联系的人</strong><span>如果当时没错过 TA</span></div></button>
+                <button class="choice" type="button" data-choice="branch" data-value="另一份工作"><div class="icon">▣</div><div><strong>另一份工作</strong><span>如果当时换了工作</span></div></button>
+                <button class="choice" type="button" data-choice="branch" data-value="更勇敢的我"><div class="icon">✧</div><div><strong>更勇敢的我</strong><span>如果当时选择了勇敢</span></div></button>
+              </div>
+
+              <div class="section-title"><span class="section-number">2</span>写下那个选择</div>
+              <div class="form-stack" style="margin-top: 10px;">
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>从哪一刻开始偏移？</strong><span>一句话就够，像给另一条人生写开头。</span></span>
+                  <textarea class="form-textarea" id="branchText" aria-label="自定义你的分岔点">如果三年前，我发出了那条消息。</textarea>
+                </label>
+              </div>
+
+              <div class="branch-summary"><span>⌖</span><span id="branchPreview">将从这里开始：没有联系的人 · 如果三年前，我发出了那条消息。</span></div>
+
+              <button class="primary" type="button" data-start-generation data-generation-mode="branch">✦ 生成我的平行人生</button>
+              <div class="bottom-note">下一步会直接连接另一个你，并生成今日第 1 集。</div>
+            </section>
+
+            <section class="screen" data-screen="7">
+              <div class="phone-head">
+                <button class="back" type="button" data-go="0">‹</button>
+                <div class="phone-title"><strong>如果继续</strong></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="entry-copy" style="margin: 24px 0 18px;">
+                <h2>导入更像自己的线索</h2>
+                <p>适合想看到更贴近自己版本的人。这里用模拟填写代替真实上传，不会读取你的文件。</p>
+              </div>
+
+              <div class="section-title"><span class="section-number">1</span>人生记录</div>
+              <div class="form-stack" style="margin-top: 10px;">
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>最近几年最像转折的记录</strong><span>可以是城市、工作、关系或一次离开。</span></span>
+                  <textarea class="form-textarea" id="lifeRecordText" aria-label="模拟人生记录">这几年我换过城市，也删掉过一段重要关系。</textarea>
+                </label>
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>一个重要经历</strong><span>让另一个你从这里开始更贴近真实。</span></span>
+                  <textarea class="form-textarea" id="lifeEventText" aria-label="模拟重要经历">离开上一份工作后的第一个晚上，我突然不知道自己要去哪里。</textarea>
+                </label>
+              </div>
+
+              <div class="section-title"><span class="section-number">2</span>真实关系和遗憾</div>
+              <div class="form-stack" style="margin-top: 10px;">
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>一个真实关系</strong><span>写一个不方便忘记的人，或一段没说完的关系。</span></span>
+                  <textarea class="form-textarea" id="lifeRelationText" aria-label="模拟真实关系">那个一直没有认真告别的人。</textarea>
+                </label>
+                <label class="form-card field-card">
+                  <span class="field-label"><strong>一个还在心里的遗憾</strong><span>不用完整解释，留一点空白给第 1 集。</span></span>
+                  <textarea class="form-textarea" id="lifeRegretText" aria-label="模拟遗憾">如果当时我继续留下来，也许后来不会变成这样。</textarea>
+                </label>
+              </div>
+
+              <div class="branch-summary"><span>↺</span><span id="importPreview">将模拟导入：人生记录 · 重要经历 · 真实关系 · 遗憾</span></div>
+
+              <button class="primary" type="button" data-start-generation data-generation-mode="import">✦ 生成更像我的平行人生</button>
+              <div class="bottom-note">Demo 仅使用页面文字模拟生成，不上传、不保存真实资料。</div>
+            </section>
+
+            <section class="screen" data-screen="2">
+              <div class="phone-head">
+                <button class="back" type="button" data-go="1" id="signalBack">‹</button>
+                <div></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="entry-copy" style="margin-top: 42px;">
+                <h2>正在连接另一个你</h2>
+                <p id="signalCopy">正在从你的选择里打开另一条人生线。</p>
+              </div>
+
+              <div class="radar-wrap">
+                <div class="radar">
+                  <i class="radar-dot a"></i>
+                  <i class="radar-dot b"></i>
+                  <i class="radar-dot c dark"></i>
+                  <i class="radar-dot d dark"></i>
+                </div>
+                <div class="signal-percent"><span class="percent-number" id="signalNumber">08</span><span class="percent-symbol">%</span><span class="signal-label" id="signalLabel">正在写入第 1 集...</span></div>
+              </div>
+
+              <div class="signal-list">
+                <div class="signal-step" data-step="0"><div class="icon">⌖</div><div><strong id="signalStepOneTitle">读取那个没走过的选择</strong><span id="signalStepOneCopy">正在找到人生开始偏移的一刻...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="1"><div class="icon">♙</div><div><strong>生成另一个你</strong><span>匹配最相似的平行自我...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="2"><div class="icon">◷</div><div><strong>写入今日第 1 集</strong><span>同步今天最关键的剧情片段...</span></div><i class="ring"></i></div>
+                <div class="signal-step" data-step="3"><div class="icon">✧</div><div><strong>生成可分享高光</strong><span>提炼另一个你的今日悬念...</span></div><i class="ring"></i></div>
+              </div>
+
+              <div class="signal-foot" id="signalFoot">PL-08342 正在连接<br />这条人生与你相似 73%，但在三年前发生了偏移。</div>
+              <button class="primary signal-complete" type="button" data-go="3">✦ 观看第 1 集</button>
+            </section>
+
+            <section class="screen" data-screen="3">
+              <div class="phone-head">
+                <div class="phone-title"><strong>今日更新 · 第 1 集</strong></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="episode-copy">
+                <h2 id="episodeTitle">那条没发出的消息</h2>
+                <p id="episodeSubtitle">另一条人生里，你在今天收到了三年前那个人的消息。</p>
+              </div>
+
+              <article class="story-script" aria-label="第 1 集正文">
+                <div class="story-script-label">AI 已生成 · 第 1 集正文</div>
+                <div id="storyParagraphs">
+                  <p>23:17，手机屏幕亮了一下。</p>
+                  <p>我盯着那串备注，足足十几秒，没有点开。</p>
+                  <p>三年前，我亲手删掉了他所有的联系方式。后来换过手机、搬过两次家、甚至去了另一座城市生活。我以为，一个人只要足够忙，就能把另一个人遗忘。</p>
+                  <p>原来不能。</p>
+                  <p>她说：我结婚了</p>
+                  <p>可我还是想知道，如果那天你来了，我是不是就不会爱别人了。</p>
+                </div>
+                <div class="story-meta" id="storyMeta"><span>相似度 73%</span><span>偏移年份 2019</span><span>今日悬念已生成</span></div>
+              </article>
+
+              <section class="continue-comic" aria-label="继续生成漫剧">
+                <div><strong>继续生成漫剧</strong><span id="continueComicCopy">第 2 集将揭开：她为什么在结婚前夜给你发消息。</span></div>
+                <div class="paid-preview">
+                  <div class="icon">◷</div>
+                  <div><strong id="continuePreviewTitle">第 2 集 · 婚礼前夜的来电</strong><span id="continuePreviewMeta">模拟解锁 · 6 命运币</span></div>
+                </div>
+                <button class="primary" type="button" data-sheet="paid">继续生成漫剧</button>
+              </section>
+
+              <div class="episode-stack-title">分镜预览</div>
+              <div class="episode-stack">
+                <div class="episode-row"><div class="panel-art message"></div><div class="episode-text"><strong>23:17</strong><span>手机亮起，那个备注名重新出现。</span></div></div>
+                <div class="episode-row"><div class="panel-art rose table"></div><div class="episode-text"><strong>没敢点开</strong><span>你盯着屏幕十几秒，像盯着三年前。</span></div></div>
+                <div class="episode-row"><div class="panel-art blue rain"></div><div class="episode-text"><strong>她结婚了</strong><span>她说：我结婚了。</span></div></div>
+                <div class="episode-row"><div class="panel-art phone-hand"></div><div class="episode-text"><strong>如果那天你来了</strong><span>她还是想知道，自己会不会爱上别人。</span></div></div>
+              </div>
+
+              <div class="cliff"><div class="compass"></div><div id="cliffText">她说她结婚了，可还是想知道，如果那天你来了。</div></div>
+
+              <button class="share-strip" type="button" data-sheet="share">
+                <div class="share-thumb"></div>
+                <div><strong>生成分享卡</strong><span id="shareStripHighlight">今日高光：她说：我结婚了，可我还是想知道如果那天你来了</span></div>
+              </button>
+
+              <div class="result-confirm">
+                <div><strong>这集已经生成好了</strong><span>你可以把它发布到广场，或者继续生成下一集。</span></div>
+                <div class="result-actions">
+                  <button class="primary" type="button" data-go="4" data-community-open="mine" data-toast="已发布到故事广场，开始获得追更和评论。">✦ 发布到广场</button>
+                  <button class="secondary" type="button" data-sheet="paid">继续生成漫剧</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="4">
+              <div class="phone-head">
+                <div class="phone-title"><strong>Parallel Stories</strong><span>命运热榜 · 连载中</span></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="community-hero">
+                <h2>命运广场</h2>
+                <p>你的另一条人生正在被围观，也可以去看看别人没走过的路。</p>
+              </div>
+
+              <div class="community-tabs" role="tablist" aria-label="故事分区">
+                <button class="community-tab active" type="button" role="tab" aria-selected="true" data-community-tab="mine">我的命运</button>
+                <button class="community-tab" type="button" role="tab" aria-selected="false" data-community-tab="others">围观别人</button>
+              </div>
+
+              <div class="community-panel active" data-community-panel="mine">
+                <button class="primary" type="button" data-toast="已发布到故事广场，模拟热度开始增长。">✦ 发布我的命运连载</button>
+
+                <div class="community-list">
+                  <button class="community-card" type="button" data-toast="已进入我的连载详情：那条没发出的消息。">
+                    <div class="community-cover"></div>
+                    <div class="community-body">
+                      <strong>那条没发出的消息</strong>
+                      <span>已发布 · 12 人正在追你的另一条线</span>
+                      <div class="pill-row"><span class="pill">相似度 73%</span><span class="pill">偏移 2019</span><span class="pill">12 人在追</span></div>
+                    </div>
+                  </button>
+                  <button class="community-card" type="button" data-toast="已打开数据面板：分享、评论、追更数据。">
+                    <div class="community-body">
+                      <strong>谁在围观我</strong>
+                      <span>查看互动、收藏、分享卡点击和未来付费转化。</span>
+                      <div class="pill-row"><span class="pill">分享 18</span><span class="pill">评论 7</span><span class="pill">追更 12</span></div>
+                    </div>
+                  </button>
+                  <button class="community-card" type="button" data-toast="已打开未公开的纠葛：朋友纠葛线还未发布。">
+                    <div class="community-body">
+                      <strong>未公开的纠葛</strong>
+                      <span>朋友区生成的命运纠葛可以先保存，再发布成下一条支线。</span>
+                      <div class="pill-row"><span class="pill">朋友纠葛</span><span class="pill">未发布</span><span class="pill">可继续生成</span></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="community-panel" data-community-panel="others">
+                <div class="community-list">
+                  <button class="community-card" type="button" data-toast="已打开连载详情：她去了那座没去成的城市。">
+                    <div class="community-cover"></div>
+                    <div class="community-body">
+                      <strong>她去了那座没去成的城市</strong>
+                      <span>第 7 集 · 旧友在雨夜出现</span>
+                      <div class="pill-row"><span class="pill">2.8w 在追</span><span class="pill">点赞 4.2k</span><span class="pill">可分享单集</span></div>
+                    </div>
+                  </button>
+                  <button class="community-card" type="button" data-toast="已收藏：如果那天我没有辞职。">
+                    <div class="community-body">
+                      <strong>如果那天我没有辞职</strong>
+                      <span>职场线 / 欲望线 / 第 3 集更新中</span>
+                      <div class="pill-row"><span class="pill">热榜 #4</span><span class="pill">评论 368</span><span class="pill">收藏</span></div>
+                    </div>
+                  </button>
+                  <button class="community-card" type="button" data-toast="已加入追更：那个选择读博的我，后来怎样了。">
+                    <div class="community-body">
+                      <strong>那个选择读博的我，后来怎样了</strong>
+                      <span>学术线 / 家庭线 / 第 5 集今晚更新</span>
+                      <div class="pill-row"><span class="pill">同城热读</span><span class="pill">1.1w 在追</span><span class="pill">讨论 892</span></div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="5">
+              <div class="phone-head">
+                <div class="phone-title"><strong>PL-08342</strong><span>平行自我档案 · 角色圣经</span></div>
+                <div class="lens"></div>
+              </div>
+
+              <div class="profile-hero">
+                <h2>平行自我档案</h2>
+                <p>这里不是普通资料页，而是另一条人生的角色圣经。</p>
+              </div>
+
+              <div class="profile-portrait"></div>
+
+              <div class="profile-grid">
+                <div class="profile-cell"><strong>宇宙编号</strong><span>PL-08342</span></div>
+                <div class="profile-cell"><strong>相似度</strong><span>73%</span></div>
+                <div class="profile-cell"><strong>偏移年份</strong><span>2019</span></div>
+                <div class="profile-cell"><strong>当前城市</strong><span>上海</span></div>
+                <div class="profile-cell"><strong>当前身份</strong><span>纪录片剪辑师</span></div>
+                <button class="profile-cell" type="button" data-toast="已进入照片上传：Demo 中使用模拟视觉设定。"><strong>照片上传</strong><span>生成更贴近你的视觉设定</span></button>
+                <div class="profile-cell profile-wide"><strong>核心遗憾</strong><span>那条没发出去的消息。</span></div>
+                <div class="profile-cell profile-wide"><strong>主线目标</strong><span>追回三年前错过的机会。</span></div>
+                <div class="profile-cell profile-wide"><strong>隐藏事件</strong><span>手机里有一张从未公开的合照。</span></div>
+                <button class="friend-card profile-wide" type="button" data-toast="已生成邀请卡：朋友加入后会变成平行人生里的关键角色。"><strong>朋友区</strong><span>邀请现实朋友进入，生成命运纠葛。</span><div class="pill-row"><span class="pill">旧友</span><span class="pill">恋人</span><span class="pill">错过的人</span><span class="pill">竞争者</span><span class="pill">合伙人</span></div></button>
+              </div>
+            </section>
+
+            <div class="sheet" id="shareSheet" aria-hidden="true">
+              <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="分享卡预览">
+                <div class="sheet-head">
+                  <div><strong>分享卡已生成</strong><span>晒出今日悬念，让朋友点进你的另一条人生。</span></div>
+                  <button class="sheet-close" type="button" data-close-sheet>×</button>
+                </div>
+                <div class="share-card-preview">
+                  <small id="shareCardLabel">今日高光 · 第 1 集</small>
+                  <strong id="shareCardTitle">她说：我结婚了，可我还是想知道如果那天你来了</strong>
+                  <span id="shareCardMeta">相似度 73% · 偏移年份 2019 · 那条没发出的消息</span>
+                </div>
+                <div class="episode-actions" style="margin-top: 12px;">
+                  <button class="primary" type="button" data-toast="分享卡已复制，可发到朋友圈、小红书或私聊。">复制分享卡文案</button>
+                  <button class="secondary" type="button" data-go="4" data-community-open="mine" data-close-after data-toast="已发布到故事广场，开始获得追更和评论。">发布到故事广场</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet" id="paidSheet" aria-hidden="true">
+              <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="继续生成漫剧">
+                <div class="sheet-head">
+                  <div><strong id="paidSheetTitle">继续生成漫剧</strong><span id="paidSheetDesc">解锁下一集漫剧，揭开她为什么在结婚前夜给你发消息。</span></div>
+                  <button class="sheet-close" type="button" data-close-sheet>×</button>
+                </div>
+                <div class="paid-preview">
+                  <div class="icon">◷</div>
+                  <div><strong id="paidPreviewTitle">第 2 集 · 婚礼前夜的来电</strong><span id="paidPreviewMeta">模拟解锁 · 6 命运币</span></div>
+                </div>
+                <div class="episode-actions" style="margin-top: 12px;">
+                  <button class="primary" type="button" data-paid-generate>模拟支付并生成</button>
+                  <button class="secondary" type="button" data-close-sheet>先留在第 1 集</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="toast" id="toast" role="status" aria-live="polite"><span>✦</span><span id="toastText">已更新</span></div>
+            <div class="bottom-line"></div>
+          </div>
+        </div>
+
+        <nav class="page-switch" aria-label="页面切换">
+          <button class="active" type="button" data-screen-button="0">01</button>
+          <button type="button" data-screen-button="3">02</button>
+          <button type="button" data-screen-button="4">03</button>
+          <button type="button" data-screen-button="5">04</button>
+        </nav>
+      </section>
+
+      <aside class="side right-side">
+        <div class="right-top version-note">
+          <strong>Destiny OS</strong>
+          V 1.0
+          <div class="compass"></div>
+          <div class="vision-block">
+            <strong>Vision</strong>
+            <span id="visionWords">平行 · 轨道<br />命运 · 选择<br />探索 · 可能</span>
+          </div>
+        </div>
+
+        <blockquote class="quote" id="sideQuote">
+          <span class="quote-mark">“</span><br />
+          我们无法回到过去，<br />但可以连接未来的另一个自己。<br />
+          <span class="quote-mark">”</span>
+        </blockquote>
+
+        <div class="moon-scene"></div>
+
+        <div class="version-note">
+          <strong>Connect To Your</strong>
+          Parallel Self
+        </div>
+      </aside>
+    </main>
+
+    <script>
+      const pages = {
+        0: {
+          navScreen: 0,
+          number: "01",
+          title: "宇宙入口",
+          subtitle: "产品首页",
+          description: "这里是你进入平行人生的第一个入口。每一次连接，都是一次看见更多可能的开始。",
+          vision: "平行 · 轨道<br />命运 · 选择<br />探索 · 可能",
+          quote: '<span class="quote-mark">“</span><br />你没有选择的那条人生，<br />今天正在发生什么？<br /><span class="quote-mark">”</span>',
+          system: "Orbital System",
+          systemText: "平行轨道系统",
+          systemClass: "orbital",
+        },
+        1: {
+          navScreen: 0,
+          number: "01",
+          title: "如果当初",
+          subtitle: "宇宙入口 · 写下选择",
+          description: "这里只收集一个真正重要的开头：那个你没有走过的选择。之后，故事会从这里开始偏移。",
+          vision: "平行 · 轨道<br />选择 · 分岔<br />连接 · 生成",
+          quote: '<span class="quote-mark">“</span><br />你无法回到过去，<br />但可以看见另一条人生正在发生。<br /><span class="quote-mark">”</span>',
+          system: "Orbital System",
+          systemText: "分岔坐标系",
+          systemClass: "orbital",
+        },
+        6: {
+          navScreen: 0,
+          number: "01",
+          title: "如果不是我",
+          subtitle: "角色创建 · 立即人设",
+          description: "这里适合想马上体验一个人设的人。用户亲手捏出另一个我，再让这个角色开始生成第 1 集。",
+          vision: "性格 · 野心<br />遗憾 · 关键词<br />角色 · 生成",
+          quote: '<span class="quote-mark">“</span><br />如果不是现在的我，<br />那个我会先替我勇敢吗？<br /><span class="quote-mark">”</span>',
+          system: "Role Genesis",
+          systemText: "平行角色生成中",
+          systemClass: "orbital",
+        },
+        7: {
+          navScreen: 0,
+          number: "01",
+          title: "如果继续",
+          subtitle: "真实资料 · 模拟导入",
+          description: "这里适合想看到更贴近自己版本的人。Demo 用模拟填写读取人生记录、重要经历、关系和遗憾。",
+          vision: "记录 · 经历<br />关系 · 遗憾<br />贴近 · 生成",
+          quote: '<span class="quote-mark">“</span><br />如果那些真实经历继续生长，<br />另一条人生会把我带到哪里？<br /><span class="quote-mark">”</span>',
+          system: "Memory Import",
+          systemText: "真实线索模拟导入",
+          systemClass: "signal-mini",
+        },
+        2: {
+          navScreen: 0,
+          number: "01",
+          title: "连接中",
+          subtitle: "宇宙入口 · 生成仪式",
+          description: "这一段是短暂的生成仪式，用来展示读取选择、生成另一个你、写入第 1 集和制作分享高光。",
+          vision: "连接 · 生成<br />同步 · 剧集<br />静谧 · 期待",
+          quote: '<span class="quote-mark">“</span><br />在片刻等待后，<br />你会遇见另一个自己。<br /><span class="quote-mark">”</span>',
+          system: "Parallel Life",
+          systemText: "平行人生生成中",
+          systemClass: "signal-mini",
+        },
+        3: {
+          navScreen: 3,
+          number: "02",
+          title: "我的平行人生剧本",
+          subtitle: "今日更新",
+          description: "这是产品核心消费页。用户在这里看今日更新、进入剧集档案、改命，并生成分享卡。",
+          vision: "发现 · 线索<br />片段 · 揭示<br />情感 · 张力",
+          quote: '<span class="quote-mark">“</span><br />在另一条人生里，<br />你终于收到了那条消息。<br /><span class="quote-mark">”</span>',
+          system: "Orbital System",
+          systemText: "平行轨道系统",
+          systemClass: "orbital",
+        },
+        4: {
+          navScreen: 4,
+          number: "03",
+          title: "社区",
+          subtitle: "命运广场",
+          description: "社区是传播和围观中心，用于发布你的另一条人生，也浏览别人没走过的命运线。",
+          vision: "连载 · 围观<br />分享 · 互动<br />故事 · 传播",
+          quote: '<span class="quote-mark">“</span><br />我们晒出的不是答案，<br />而是另一种可能。<br /><span class="quote-mark">”</span>',
+          system: "Community Signal",
+          systemText: "内容传播轨道",
+          systemClass: "orbital",
+        },
+        5: {
+          navScreen: 5,
+          number: "04",
+          title: "我的档案",
+          subtitle: "角色圣经",
+          description: "我的档案沉淀平行自我档案、照片上传、朋友区和未来多人命运纠葛。",
+          vision: "档案 · 相似<br />朋友 · 纠葛<br />身份 · 记忆",
+          quote: '<span class="quote-mark">“</span><br />另一个你不是幻想，<br />而是一份正在更新的档案。<br /><span class="quote-mark">”</span>',
+          system: "Profile Bible",
+          systemText: "角色圣经",
+          systemClass: "orbital",
+        },
+      };
+
+      const screens = document.querySelectorAll(".screen");
+      const buttons = document.querySelectorAll("[data-screen-button]");
+      const sideSystem = document.getElementById("sideSystem");
+      const branchPreview = document.getElementById("branchPreview");
+      const rolePreview = document.getElementById("rolePreview");
+      const importPreview = document.getElementById("importPreview");
+      const signalBack = document.getElementById("signalBack");
+      const signalNumber = document.getElementById("signalNumber");
+      const signalLabel = document.getElementById("signalLabel");
+      const signalCopy = document.getElementById("signalCopy");
+      const signalFoot = document.getElementById("signalFoot");
+      const signalStepOneTitle = document.getElementById("signalStepOneTitle");
+      const signalStepOneCopy = document.getElementById("signalStepOneCopy");
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      const episodeTitle = document.getElementById("episodeTitle");
+      const episodeSubtitle = document.getElementById("episodeSubtitle");
+      const shareCardTitle = document.getElementById("shareCardTitle");
+      const shareCardMeta = document.getElementById("shareCardMeta");
+      const storyParagraphs = document.getElementById("storyParagraphs");
+      const storyMeta = document.getElementById("storyMeta");
+      const cliffText = document.getElementById("cliffText");
+      const shareStripHighlight = document.getElementById("shareStripHighlight");
+      const continueComicCopy = document.getElementById("continueComicCopy");
+      const continuePreviewTitle = document.getElementById("continuePreviewTitle");
+      const continuePreviewMeta = document.getElementById("continuePreviewMeta");
+      const paidSheetTitle = document.getElementById("paidSheetTitle");
+      const paidSheetDesc = document.getElementById("paidSheetDesc");
+      const paidPreviewTitle = document.getElementById("paidPreviewTitle");
+      const paidPreviewMeta = document.getElementById("paidPreviewMeta");
+      const branchShareHighlight = "她说：我结婚了，可我还是想知道如果那天你来了";
+      const state = {
+        entryMode: "branch",
+        branch: "没有联系的人",
+        rolePersonality: "冷静克制",
+        roleAmbition: "想做成一件大事",
+        roleRegret: "没说出口的话",
+        roleKeyword: "重启",
+        roleAge: "25-30 岁",
+      };
+      let generationTimer;
+      let toastTimer;
+
+      function getInputValue(id, fallback) {
+        const field = document.getElementById(id);
+        if (!field) return fallback;
+        const text = field.value.trim();
+        return text || fallback;
+      }
+
+      function getBranchText() {
+        return getInputValue("branchText", "如果那一天我做了另一个选择。");
+      }
+
+      function getRoleSummary() {
+        return `${state.rolePersonality} · ${state.roleAmbition} · ${state.roleRegret} · ${state.roleKeyword} · ${state.roleAge}`;
+      }
+
+      function getImportSummary() {
+        const record = getInputValue("lifeRecordText", "这几年我换过城市，也删掉过一段重要关系。");
+        const event = getInputValue("lifeEventText", "离开上一份工作后的第一个晚上，我突然不知道自己要去哪里。");
+        const relation = getInputValue("lifeRelationText", "那个一直没有认真告别的人。");
+        const regret = getInputValue("lifeRegretText", "如果当时我继续留下来，也许后来不会变成这样。");
+        return { record, event, relation, regret };
+      }
+
+      function getGenerationContext(mode = state.entryMode) {
+        if (mode === "role") {
+          return {
+            inputScreen: 6,
+            signalCopy: `正在根据「${state.roleKeyword}」这个人设打开另一条人生线。`,
+            signalStepOneTitle: "读取你捏出的角色",
+            signalStepOneCopy: "正在整理性格、野心、遗憾和年龄阶段...",
+            loadingFoot: "PL-08342 正在连接<br />这个人设与你相似 68%，但更敢把欲望说出口。",
+            completeFoot: "PL-08342 已连接<br />角色第 1 集已生成，分享高光已同步。",
+            episodeTitle: "那个不是我的我",
+            episodeSubtitle: "另一条人生里，你亲手捏出的角色先替你做了一次决定。",
+            storyParagraphs: [
+              "07:40，另一个你在陌生城市醒来。",
+              `TA 的性格底色是「${state.rolePersonality}」，人生关键词写着「${state.roleKeyword}」。`,
+              `这个版本带着「${state.roleAmbition}」的野心，也藏着「${state.roleRegret}」的遗憾，所以第 1 集从 ${state.roleAge} 的一个清晨开始偏移。`,
+              "当 TA 推开那扇门时，手机里弹出一句：你终于不像以前的你了。",
+            ],
+            storyMeta: ["相似度 68%", "人设偏移", "今日悬念已生成"],
+            cliff: "那个不像我的我，先替我勇敢了一次。",
+            shareHighlight: "那个不像我的我，先替我勇敢了一次",
+            shareMeta: `相似度 68% · 人设偏移 · ${state.roleKeyword}`,
+            continueCopy: "第 2 集会继续写这个人设第一次真正越界的选择。",
+            nextTitle: "第 2 集 · 第一次越界",
+            nextMeta: "模拟解锁 · 6 命运币",
+            paidTitle: "继续生成漫剧",
+            paidDesc: "解锁下一集漫剧，看看这个不像你的你会把人生推向哪里。",
+            paidToast: "第 2 集已生成预览：第一次越界。",
+          };
+        }
+
+        if (mode === "import") {
+          const imported = getImportSummary();
+          return {
+            inputScreen: 7,
+            signalCopy: "正在根据你模拟导入的人生记录，打开更贴近自己的另一条线。",
+            signalStepOneTitle: "读取真实线索",
+            signalStepOneCopy: "正在整理人生记录、重要经历、真实关系和遗憾...",
+            loadingFoot: "PL-08342 正在连接<br />这条人生与你相似 86%，但从那个遗憾继续生长。",
+            completeFoot: "PL-08342 已连接<br />更贴近你的第 1 集已生成，分享高光已同步。",
+            episodeTitle: "那段继续生长的旧记录",
+            episodeSubtitle: "另一条人生里，你的真实经历没有停在原地，而是继续往前走。",
+            storyParagraphs: [
+              "22:08，系统从你的旧记录里读到一个反复出现的夜晚。",
+              `记录里写着：「${imported.record}」`,
+              `这条人生继续追踪「${imported.event}」，也把「${imported.relation}」重新带回了今天。`,
+              `悬念停在那句遗憾上：${imported.regret}`,
+            ],
+            storyMeta: ["相似度 86%", "真实线索模拟", "今日悬念已生成"],
+            cliff: "真实记录里藏着一条没有继续的人生。",
+            shareHighlight: "真实记录里藏着一条没有继续的人生",
+            shareMeta: "相似度 86% · 真实线索模拟 · 关系与遗憾",
+            continueCopy: "第 2 集会继续写那段真实关系被重新拨通后的反应。",
+            nextTitle: "第 2 集 · 旧关系回拨",
+            nextMeta: "模拟解锁 · 6 命运币",
+            paidTitle: "继续生成漫剧",
+            paidDesc: "解锁下一集漫剧，看看这段真实关系会把另一个你带回哪里。",
+            paidToast: "第 2 集已生成预览：旧关系回拨。",
+          };
+        }
+
+        const text = getBranchText();
+        return {
+          inputScreen: 1,
+          signalCopy: `正在根据「${text}」打开另一条人生线。`,
+          signalStepOneTitle: "读取那个没走过的选择",
+          signalStepOneCopy: "正在找到人生开始偏移的一刻...",
+          loadingFoot: "PL-08342 正在连接<br />这条人生与你相似 73%，但在三年前发生了偏移。",
+          completeFoot: "PL-08342 已连接<br />第 1 集已生成，分享高光已同步。",
+          episodeTitle: "那条没发出的消息",
+          episodeSubtitle: "另一条人生里，她结婚后的那通电话，把三年前的遗憾重新拨响。",
+          storyParagraphs: [
+            "23:17，手机屏幕亮了一下。",
+            "我盯着那串备注，足足十几秒，没有点开。",
+            "三年前，我亲手删掉了他所有的联系方式。后来换过手机、搬过两次家、甚至去了另一座城市生活。我以为，一个人只要足够忙，就能把另一个人遗忘。",
+            "原来不能。",
+            "她说：我结婚了",
+            "可我还是想知道，如果那天你来了，我是不是就不会爱别人了。",
+          ],
+          storyMeta: ["相似度 73%", "偏移年份 2019", "今日悬念已生成"],
+          cliff: "她说她结婚了，可还是想知道，如果那天你来了。",
+          shareHighlight: branchShareHighlight,
+          shareMeta: `相似度 73% · 偏移年份 2019 · ${state.branch}`,
+          continueCopy: "第 2 集将揭开：她为什么在结婚前夜给你发消息。",
+          nextTitle: "第 2 集 · 婚礼前夜的来电",
+          nextMeta: "模拟解锁 · 6 命运币",
+          paidTitle: "继续生成漫剧",
+          paidDesc: "解锁下一集漫剧，揭开她为什么在结婚前夜给你发消息。",
+          paidToast: "第 2 集已生成预览：婚礼前夜的来电。",
+        };
+      }
+
+      function renderStoryContext(context) {
+        episodeTitle.textContent = context.episodeTitle;
+        episodeSubtitle.textContent = context.episodeSubtitle;
+        storyParagraphs.replaceChildren(...context.storyParagraphs.map((item) => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = item;
+          return paragraph;
+        }));
+        storyMeta.replaceChildren(...context.storyMeta.map((item) => {
+          const span = document.createElement("span");
+          span.textContent = item;
+          return span;
+        }));
+        cliffText.textContent = context.cliff;
+        shareStripHighlight.textContent = `今日高光：${context.shareHighlight}`;
+        shareCardTitle.textContent = context.shareHighlight;
+        shareCardMeta.textContent = context.shareMeta;
+        continueComicCopy.textContent = context.continueCopy;
+        continuePreviewTitle.textContent = context.nextTitle;
+        continuePreviewMeta.textContent = context.nextMeta;
+        paidSheetTitle.textContent = context.paidTitle;
+        paidSheetDesc.textContent = context.paidDesc;
+        paidPreviewTitle.textContent = context.nextTitle;
+        paidPreviewMeta.textContent = context.nextMeta;
+      }
+
+      function updateBranchPreview() {
+        const text = getBranchText();
+        branchPreview.textContent = `将从这里开始：${state.branch} · ${text}`;
+        rolePreview.textContent = `将生成：${getRoleSummary()}`;
+        importPreview.textContent = "将模拟导入：人生记录 · 重要经历 · 真实关系 · 遗憾";
+
+        const context = getGenerationContext();
+        signalCopy.textContent = context.signalCopy;
+        signalStepOneTitle.textContent = context.signalStepOneTitle;
+        signalStepOneCopy.textContent = context.signalStepOneCopy;
+        signalBack.dataset.go = String(context.inputScreen);
+        renderStoryContext(context);
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toastText.textContent = message;
+        toast.classList.add("show");
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+      }
+
+      function closeSheets() {
+        document.querySelectorAll(".sheet.open").forEach((sheet) => {
+          sheet.classList.remove("open");
+          sheet.setAttribute("aria-hidden", "true");
+        });
+      }
+
+      function openSheet(name) {
+        const sheet = document.getElementById(`${name}Sheet`);
+        if (!sheet) return;
+        closeSheets();
+        sheet.classList.add("open");
+        sheet.setAttribute("aria-hidden", "false");
+      }
+
+      function setCommunityPanel(target) {
+        document.querySelectorAll("[data-community-tab]").forEach((tab) => {
+          const isActive = tab.dataset.communityTab === target;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+        document.querySelectorAll("[data-community-panel]").forEach((panel) => {
+          panel.classList.toggle("active", panel.dataset.communityPanel === target);
+        });
+      }
+
+      function setScreen(index) {
+        if (Number(index) !== 2) window.clearInterval(generationTimer);
+        closeSheets();
+        let activeScreen;
+        screens.forEach((screen) => {
+          const isActive = screen.dataset.screen === String(index);
+          screen.classList.toggle("active", isActive);
+          if (isActive) activeScreen = screen;
+        });
+
+        const page = pages[index] ?? pages[0];
+        buttons.forEach((button) => {
+          button.classList.toggle("active", Number(button.dataset.screenButton) === page.navScreen);
+        });
+        document.getElementById("sideNumber").textContent = page.number;
+        document.getElementById("sideTitle").textContent = page.title;
+        document.getElementById("sideSubtitle").textContent = page.subtitle;
+        document.getElementById("sideDescription").textContent = page.description;
+        document.getElementById("visionWords").innerHTML = page.vision;
+        document.getElementById("sideQuote").innerHTML = page.quote;
+        document.getElementById("mobileNumber").textContent = page.number;
+        document.getElementById("mobileTitle").textContent = page.title;
+        sideSystem.innerHTML = `<strong>${page.system}</strong>${page.systemText}<div class="${page.systemClass}"></div>`;
+        if (activeScreen) activeScreen.scrollTop = 0;
+      }
+
+      function resetSignal(context) {
+        window.clearInterval(generationTimer);
+        document.querySelector('[data-screen="2"]').classList.remove("ready");
+        signalNumber.textContent = "08";
+        signalLabel.textContent = "正在写入第 1 集...";
+        signalCopy.textContent = context.signalCopy;
+        signalStepOneTitle.textContent = context.signalStepOneTitle;
+        signalStepOneCopy.textContent = context.signalStepOneCopy;
+        signalFoot.innerHTML = context.loadingFoot;
+        document.querySelectorAll(".signal-step .ring").forEach((ring) => ring.classList.remove("done"));
+      }
+
+      function startGeneration(mode = "branch") {
+        state.entryMode = mode || "branch";
+        updateBranchPreview();
+        const context = getGenerationContext();
+        resetSignal(context);
+        setScreen(2);
+        let percent = 8;
+        generationTimer = window.setInterval(() => {
+          percent = Math.min(100, percent + 7);
+          signalNumber.textContent = String(percent).padStart(2, "0");
+          document.querySelectorAll(".signal-step").forEach((step, index) => {
+            const threshold = [20, 48, 72, 94][index];
+            step.querySelector(".ring").classList.toggle("done", percent >= threshold);
+          });
+          if (percent >= 100) {
+            window.clearInterval(generationTimer);
+            signalLabel.textContent = "连接完成";
+            signalFoot.innerHTML = context.completeFoot;
+            document.querySelector('[data-screen="2"]').classList.add("ready");
+            showToast("平行人生已生成，可以观看第 1 集。");
+          }
+        }, 140);
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => setScreen(Number(button.dataset.screenButton)));
+      });
+
+      document.querySelectorAll("[data-go]").forEach((button) => {
+        button.addEventListener("click", () => {
+          setScreen(Number(button.dataset.go));
+          if (button.dataset.communityOpen) setCommunityPanel(button.dataset.communityOpen);
+          if (button.hasAttribute("data-close-after")) closeSheets();
+        });
+      });
+
+      document.querySelectorAll("[data-start-generation]").forEach((button) => {
+        button.addEventListener("click", () => startGeneration(button.dataset.generationMode || "branch"));
+      });
+
+      document.querySelectorAll("[data-choice]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const group = button.dataset.choice;
+          document.querySelectorAll(`[data-choice="${group}"]`).forEach((item) => item.classList.remove("selected"));
+          button.classList.add("selected");
+          state[group] = button.dataset.value;
+          updateBranchPreview();
+        });
+      });
+
+      ["branchText", "lifeRecordText", "lifeEventText", "lifeRelationText", "lifeRegretText"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateBranchPreview);
+      });
+
+      document.querySelectorAll("[data-sheet]").forEach((button) => {
+        button.addEventListener("click", () => openSheet(button.dataset.sheet));
+      });
+
+      document.querySelectorAll("[data-close-sheet]").forEach((button) => {
+        button.addEventListener("click", closeSheets);
+      });
+
+      document.querySelectorAll(".sheet").forEach((sheet) => {
+        sheet.addEventListener("click", (event) => {
+          if (event.target === sheet) closeSheets();
+        });
+      });
+
+      document.querySelectorAll("[data-toast]").forEach((button) => {
+        button.addEventListener("click", () => showToast(button.dataset.toast));
+      });
+
+      document.querySelectorAll("[data-community-tab]").forEach((button) => {
+        button.addEventListener("click", () => {
+          setCommunityPanel(button.dataset.communityTab);
+        });
+      });
+
+      document.querySelectorAll("[data-fate]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll("[data-fate]").forEach((item) => item.classList.remove("selected"));
+          button.classList.add("selected");
+          showToast(`${button.dataset.fate}已加入下一集变量。`);
+        });
+      });
+
+      document.querySelectorAll("[data-paid-generate]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const context = getGenerationContext();
+          closeSheets();
+          showToast(context.paidToast);
+        });
+      });
+
+      updateBranchPreview();
+    </script>
+  </body>
+</html>
